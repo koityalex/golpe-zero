@@ -21,7 +21,7 @@
     "eh_golpe": true,
     "tipo": "Boleto ou taxa falsa",
     "canal": "WhatsApp",
-    "texto": "Aviso de Entrega: sua encomenda está retida na alfândega. Pague a taxa de liberação de R$ 47,90 hoje para não perder o pacote. Último aviso! Gere a 2ª via em https://bit.ly/taxa-pacote-ficticio"
+    "texto": "Aviso de Entrega: sua encomenda está retida na alfândega. Pague a taxa de liberação de R$ 47,90 hoje para não perder o pacote. Último aviso! Gere a 2ª via em https://bit.ly/exemplo/taxa-pacote"
   },
   {
     "id": 4,
@@ -29,7 +29,7 @@
     "eh_golpe": true,
     "tipo": "Falso emprego / renda extra",
     "canal": "WhatsApp",
-    "texto": "Olá! Selecionamos seu número para uma vaga de trabalho em casa. Ganhe de R$ 200 a R$ 500 por dia apenas para curtir vídeos! Vagas encerrando agora, clique aqui para falar com o RH: https://tinyurl.com/renda-facil-ficticio"
+    "texto": "Olá! Selecionamos seu número para uma vaga de trabalho em casa. Ganhe de R$ 200 a R$ 500 por dia apenas para curtir vídeos! Vagas encerrando agora, clique aqui para falar com o RH: https://tinyurl.com/exemplo/renda-facil"
   },
   {
     "id": 5,

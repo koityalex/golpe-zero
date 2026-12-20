@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#2B5CFF" />
   <title>Golpe Zero — Já caí no golpe</title>
+  <meta name="description" content="Caiu em um golpe? Veja o que fazer agora, em ordem: banco, contestação do Pix (MED), provas e B.O. online, com o texto pronto." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Golpe Zero" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Golpe Zero — Já caí no golpe" />
+  <meta property="og:description" content="Caiu em um golpe? Veja o que fazer agora, em ordem: banco, contestação do Pix (MED), provas e B.O. online, com o texto pronto." />
+  <meta property="og:url" content="https://golpe-zero-rj.com.br/ja-cai.html" />
+  <meta property="og:image" content="https://golpe-zero-rj.com.br/img/og-golpe-zero.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Golpe Zero: recebeu uma mensagem estranha? Veja na hora se há sinais de golpe." />
+  <meta name="twitter:card" content="summary_large_image" />
   <script>
     if (location.protocol !== "file:") {
       const linkManifest = document.createElement("link");
@@ -49,7 +61,8 @@
 
     .campo-grupo select:focus,
     .campo-grupo input:focus {
-      outline: none;
+      outline: 3px solid #1d44cc;
+      outline-offset: 2px;
       border-color: var(--azul);
       background: #ffffff;
       box-shadow: 0 0 0 3px rgba(43, 92, 255, 0.14);
@@ -94,12 +107,62 @@
         justify-content: center;
       }
     }
+
+    /* Passos imediatos, no topo da página. */
+    .lista-passos {
+      margin: 14px 0 0;
+      padding-left: 1.4em;
+      display: grid;
+      gap: 12px;
+      line-height: 1.5;
+    }
+
+    .lista-passos li::marker {
+      font-weight: 700;
+      color: var(--azul);
+    }
+
+    .so-impressao {
+      display: none;
+    }
+
+    /* Impressão: só os passos e o texto completo, sem menus nem botões. */
+    @media print {
+      .topo,
+      .barra-inferior,
+      .controles-topo,
+      .acoes-abaixo-texto,
+      .gerador-grid,
+      #texto-gerado {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 1px solid #999999;
+        break-inside: avoid;
+      }
+
+      .so-impressao {
+        display: block;
+        margin: 12px 0 0;
+        white-space: pre-wrap;
+        font-family: inherit;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+    }
   </style>
 </head>
 <body>
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <div class="topo-interno container">
-      <a href="index.html" class="marca" data-navegar-1s="index.html">
+      <a href="index.html" class="marca">
         <span class="logo-balao" aria-hidden="true">
           <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
             <rect x="6" y="8" width="46" height="40" rx="12" fill="#2B5CFF" />
@@ -112,22 +175,34 @@
       </a>
 
       <nav class="menu-desktop" aria-label="Navegação principal">
-        <a href="index.html" class="nav-link" data-navegar-1s="index.html">Analisador</a>
-        <a href="simulador.html" class="nav-link" data-navegar-1s="simulador.html">Simulador</a>
-        <a href="familia.html" class="nav-link" data-navegar-1s="familia.html">Família</a>
-        <a href="ja-cai.html" class="nav-link ativo" data-navegar-1s="ja-cai.html">Já caí no golpe</a>
+        <a href="index.html" class="nav-link">Analisador</a>
+        <a href="simulador.html" class="nav-link">Simulador</a>
+        <a href="familia.html" class="nav-link">Família</a>
+        <a href="ja-cai.html" class="nav-link ativo">Já caí no golpe</a>
       </nav>
 
       <div class="controles-topo" role="group" aria-label="Tamanho da letra">
-        <button type="button" id="btn-fonte-menos" class="btn-letra" title="Diminuir tamanho da letra">A-</button>
-        <button type="button" id="btn-fonte-mais" class="btn-letra" title="Aumentar tamanho da letra">A+</button>
+        <button type="button" id="btn-fonte-menos" class="btn-letra" title="Diminuir tamanho da letra" aria-label="Diminuir tamanho da letra">A-</button>
+        <button type="button" id="btn-fonte-mais" class="btn-letra" title="Aumentar tamanho da letra" aria-label="Aumentar tamanho da letra">A+</button>
       </div>
     </div>
   </header>
 
-  <main class="container principal">
+  <main id="conteudo" class="container principal" tabindex="-1">
+    <section class="card card-entrada passos-imediatos" aria-labelledby="titulo-passos">
+      <h1 class="secao-titulo" id="titulo-passos">Caí no golpe. E agora?</h1>
+      <p class="secao-subtitulo">Faça nesta ordem. Quanto mais rápido, maior a chance de recuperar o dinheiro.</p>
+      <ol class="lista-passos">
+        <li><strong>Se alguém está ameaçando você agora, ligue 190.</strong> A Polícia Militar atende de graça, 24 horas.</li>
+        <li><strong>Avise o seu banco imediatamente.</strong> Ligue para o número que está atrás do seu cartão ou use o app oficial. Peça o bloqueio e, se pagou por Pix, use a opção de <strong>contestar o Pix</strong> no app (o MED, Mecanismo Especial de Devolução). O prazo é de até 80 dias depois da transferência, mas o dinheiro some rápido: faça isso hoje.</li>
+        <li><strong>Guarde as provas.</strong> Tire print da conversa, do número, do link e do comprovante. Não apague nada.</li>
+        <li><strong>Registre o boletim de ocorrência</strong> na delegacia online da Polícia Civil do seu estado. O texto abaixo ajuda a contar o que aconteceu.</li>
+        <li><strong>Proteja suas contas.</strong> Troque as senhas do banco e do e-mail, ative a verificação em duas etapas do WhatsApp e avise seus contatos de que podem receber mensagens falsas em seu nome.</li>
+      </ol>
+    </section>
+
     <section class="card card-entrada">
-      <h1 class="secao-titulo">Gerador rápido: MED do Pix e roteiro de B.O.</h1>
+      <h2 class="secao-titulo">Gerador rápido: pedido ao banco e roteiro de B.O.</h2>
       <p class="secao-subtitulo">Preencha só o que precisar para montar o texto na tela. Nada é salvo no servidor nem no navegador.</p>
 
       <div class="gerador-grid">
@@ -144,13 +219,23 @@
         </div>
 
         <div class="campo-grupo">
-          <label for="meio-golpe">Meio</label>
+          <label for="meio-golpe">Como o golpista falou com você</label>
           <select id="meio-golpe">
-            <option value="Pix">Pix</option>
             <option value="WhatsApp">WhatsApp</option>
             <option value="SMS">SMS</option>
             <option value="Ligação telefônica">Ligação telefônica</option>
             <option value="Site / link">Site / link</option>
+          </select>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="pagamento-golpe">Como você pagou</label>
+          <select id="pagamento-golpe">
+            <option value="Pix">Pix</option>
+            <option value="Boleto">Boleto</option>
+            <option value="Cartão">Cartão</option>
+            <option value="Transferência (TED)">Transferência (TED)</option>
+            <option value="Não paguei, só passei dados">Não paguei, só passei dados</option>
           </select>
         </div>
 
@@ -166,7 +251,9 @@
       </div>
 
       <div class="area-texto-gerado">
-        <textarea id="texto-gerado" aria-label="Texto gerado para MED e B.O."></textarea>
+        <textarea id="texto-gerado" aria-label="Texto gerado para o banco e o B.O."></textarea>
+        <!-- Cópia do texto só para a impressão: a caixa de texto corta o conteúdo no papel. -->
+        <pre id="texto-impressao" class="so-impressao" aria-hidden="true"></pre>
       </div>
 
       <div class="acoes-abaixo-texto">
@@ -178,15 +265,15 @@
   </main>
 
   <nav class="barra-inferior" aria-label="Navegação no celular">
-    <a href="index.html" class="aba-mobile" data-navegar-1s="index.html"><span>Analisar</span></a>
-    <a href="simulador.html" class="aba-mobile" data-navegar-1s="simulador.html"><span>Simulador</span></a>
-    <a href="familia.html" class="aba-mobile" data-navegar-1s="familia.html"><span>Família</span></a>
-    <a href="ja-cai.html" class="aba-mobile ativo" data-navegar-1s="ja-cai.html"><span>Já caí</span></a>
+    <a href="index.html" class="aba-mobile"><span>Analisar</span></a>
+    <a href="simulador.html" class="aba-mobile"><span>Simulador</span></a>
+    <a href="familia.html" class="aba-mobile"><span>Família</span></a>
+    <a href="ja-cai.html" class="aba-mobile ativo"><span>Já caí</span></a>
   </nav>
 
   <footer class="rodape">
     <div class="container">
-      <p><strong>Golpe Zero</strong> • Todos os exemplos são <strong>100% fictícios</strong> e nada do que você envia fica salvo.</p>
+      <p><strong>Golpe Zero</strong> • Todos os exemplos são <strong>100% fictícios</strong> e o Golpe Zero não guarda o que você digita.</p>
     </div>
   </footer>
 
@@ -202,31 +289,25 @@
         try { localStorage.setItem(CHAVE_FONTE, String(idxFonte)); } catch (_e) {}
       }
 
+      // Mesmo tamanho inicial das outras páginas (112,5%) e valor salvo validado.
+      let idxSalvo = 1;
       try {
-        const s = localStorage.getItem(CHAVE_FONTE);
-        if (s !== null) aplicarFonte(Number(s));
+        const s = Number(localStorage.getItem(CHAVE_FONTE));
+        if (localStorage.getItem(CHAVE_FONTE) !== null && Number.isInteger(s)) idxSalvo = s;
       } catch (_e) {}
+      aplicarFonte(idxSalvo);
 
       const menos = document.getElementById("btn-fonte-menos");
       const mais = document.getElementById("btn-fonte-mais");
       if (menos) menos.addEventListener("click", () => aplicarFonte(idxFonte - 1));
       if (mais) mais.addEventListener("click", () => aplicarFonte(idxFonte + 1));
 
-      const prefereMenosMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.querySelectorAll("a[data-navegar-1s]").forEach((link) => {
-        link.addEventListener("click", (ev) => {
-          const destino = link.getAttribute("data-navegar-1s") || link.getAttribute("href");
-          if (!destino || ev.metaKey || ev.ctrlKey || ev.shiftKey || prefereMenosMovimento) return;
-          ev.preventDefault();
-          document.body.classList.add("trocando-titulo");
-          setTimeout(() => { window.location.href = destino; }, 1000);
-        });
-      });
-
       const elTipo = document.getElementById("tipo-golpe");
       const elMeio = document.getElementById("meio-golpe");
       const elValor = document.getElementById("valor-golpe");
       const elData = document.getElementById("data-golpe");
+      const elPagamento = document.getElementById("pagamento-golpe");
+      const elImpressao = document.getElementById("texto-impressao");
       const elTextarea = document.getElementById("texto-gerado");
       const elStatus = document.getElementById("status-copia");
       const elBtnCopiar = document.getElementById("btn-copiar-texto");
@@ -235,15 +316,24 @@
       function montarTexto() {
         const tipo = elTipo.value;
         const meio = elMeio.value;
+        const pagamento = elPagamento ? elPagamento.value : "Pix";
         const valor = elValor.value.trim() || "valor não informado";
         const data = elData.value.trim() || "data e hora não informadas";
 
+        // O MED só existe para Pix; para os outros meios, o pedido ao banco é de bloqueio e contestação.
+        const pedidoBanco =
+          pagamento === "Pix"
+            ? `Fui vítima de ${tipo} (contato por ${meio}) e fiz um Pix de ${valor} em ${data}. Solicito a abertura urgente do Mecanismo Especial de Devolução (MED) e o bloqueio cautelar dos valores. Comprovantes e prints anexados.`
+            : pagamento === "Não paguei, só passei dados"
+            ? `Fui vítima de ${tipo} (contato por ${meio}) em ${data} e passei dados da minha conta. Solicito o bloqueio preventivo da conta e dos cartões e a troca das minhas senhas de acesso.`
+            : `Fui vítima de ${tipo} (contato por ${meio}) e paguei ${valor} por ${pagamento.toLowerCase()} em ${data}. Solicito o bloqueio e a contestação da operação. Comprovantes e prints anexados.`;
+
         const texto = [
-          "1. SOLICITAÇÃO DE MED (PIX) / BLOQUEIO:",
-          `Solicito abertura urgente de Mecanismo Especial de Devolução (MED) e bloqueio cautelar referente a ${tipo} via ${meio}, no valor de ${valor} (${data}). Comprovantes e prints anexados.`,
+          "1. PEDIDO AO BANCO:",
+          pedidoBanco,
           "",
           "2. ROTEIRO PARA B.O. ONLINE:",
-          `Relato vítima de ${tipo} via ${meio} (${valor} em ${data}). Guardei prints, comprovantes, chave/conta ou dados recebedores e número de contato para investigação.`,
+          `Relato que fui vítima de ${tipo}, com contato por ${meio} e pagamento por ${pagamento.toLowerCase()} (${valor} em ${data}). Guardei prints, comprovantes, chave/conta ou dados de quem recebeu e o número de contato, para a investigação.`,
           "",
           "3. CHECKLIST RÁPIDO:",
           "- Trocar senhas bancárias e do e-mail principal",
@@ -252,12 +342,22 @@
         ].join("\n");
 
         elTextarea.value = texto;
+        if (elImpressao) elImpressao.textContent = texto;
         elBtnCompartilhar.href = `https://wa.me/?text=${encodeURIComponent(texto)}`;
       }
 
       elTipo.addEventListener("change", () => {
         montarTexto();
         elStatus.textContent = "Texto atualizado automaticamente.";
+      });
+      if (elPagamento) {
+        elPagamento.addEventListener("change", () => {
+          montarTexto();
+          elStatus.textContent = "Texto atualizado automaticamente.";
+        });
+      }
+      elTextarea.addEventListener("input", () => {
+        if (elImpressao) elImpressao.textContent = elTextarea.value;
       });
       elMeio.addEventListener("change", () => {
         montarTexto();

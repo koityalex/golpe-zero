@@ -7,8 +7,19 @@
   <title>Golpe Zero — descubra se uma mensagem é golpe</title>
   <meta
     name="description"
-    content="Cole uma mensagem, envie um print ou analise um link e veja na hora se há sinais de golpe. Grátis e nada fica salvo."
+    content="Cole uma mensagem, envie um print ou analise um link e veja na hora se há sinais de golpe. Grátis e sem cadastro."
   />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Golpe Zero" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Golpe Zero — descubra se uma mensagem é golpe" />
+  <meta property="og:description" content="Cole uma mensagem, envie um print ou analise um link e veja na hora se há sinais de golpe. Grátis e sem cadastro." />
+  <meta property="og:url" content="https://golpe-zero-rj.com.br/" />
+  <meta property="og:image" content="https://golpe-zero-rj.com.br/img/og-golpe-zero.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Golpe Zero: recebeu uma mensagem estranha? Veja na hora se há sinais de golpe." />
+  <meta name="twitter:card" content="summary_large_image" />
   <script>
     if (location.protocol !== "file:") {
       const linkManifest = document.createElement("link");
@@ -21,9 +32,10 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <div class="topo-interno container">
-      <a href="index.html" class="marca" data-navegar-1s="index.html">
+      <a href="index.html" class="marca">
         <span class="logo-balao" aria-hidden="true">
           <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
             <rect x="6" y="8" width="46" height="40" rx="12" fill="#2B5CFF" />
@@ -36,20 +48,20 @@
       </a>
 
       <nav class="menu-desktop" aria-label="Navegação principal">
-        <a href="index.html" class="nav-link ativo" data-navegar-1s="index.html">Analisador</a>
-        <a href="simulador.html" class="nav-link" data-navegar-1s="simulador.html">Simulador</a>
-        <a href="familia.html" class="nav-link" data-navegar-1s="familia.html">Família</a>
-        <a href="ja-cai.html" class="nav-link" data-navegar-1s="ja-cai.html">Já caí no golpe</a>
+        <a href="index.html" class="nav-link ativo">Analisador</a>
+        <a href="simulador.html" class="nav-link">Simulador</a>
+        <a href="familia.html" class="nav-link">Família</a>
+        <a href="ja-cai.html" class="nav-link">Já caí no golpe</a>
       </nav>
 
       <div class="controles-topo" role="group" aria-label="Tamanho da letra">
-        <button type="button" id="btn-fonte-menos" class="btn-letra" title="Diminuir tamanho da letra">A-</button>
-        <button type="button" id="btn-fonte-mais" class="btn-letra" title="Aumentar tamanho da letra">A+</button>
+        <button type="button" id="btn-fonte-menos" class="btn-letra" title="Diminuir tamanho da letra" aria-label="Diminuir tamanho da letra">A-</button>
+        <button type="button" id="btn-fonte-mais" class="btn-letra" title="Aumentar tamanho da letra" aria-label="Aumentar tamanho da letra">A+</button>
       </div>
     </div>
   </header>
 
-  <main class="container principal">
+  <main id="conteudo" class="container principal" tabindex="-1">
     <section id="banner-pwa" class="card card-entrada" hidden>
       <div class="acoes-linha" style="margin-top: 0;">
         <div>
@@ -68,7 +80,7 @@
           <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
           <path d="M7 11V7a5 5 0 0 1 10 0v4" />
         </svg>
-        <span>Grátis • Nada do que você enviar fica salvo</span>
+        <span>Grátis • Não guardamos suas mensagens</span>
       </p>
       <h1>Recebeu uma mensagem estranha?</h1>
       <p class="hero-subtitulo">Cole aqui a mensagem, envie um print ou a chave Pix e veja na hora se há sinais de golpe.</p>
@@ -83,6 +95,11 @@
           placeholder="Ex.: Oi mãe, troquei de número e preciso fazer um Pix urgente hoje…"
         ></textarea>
       </div>
+
+      <p class="aviso-ia">
+        Para analisar, a mensagem é enviada a um serviço de inteligência artificial (OpenAI). O Golpe Zero não guarda o que você cola aqui.
+        Não cole senhas, códigos recebidos por SMS nem dados do cartão.
+      </p>
 
       <input type="file" id="input-print" accept="image/*" hidden />
 
@@ -153,8 +170,13 @@
             <ul id="lista-sinais" class="lista-sinais"></ul>
           </div>
 
+          <div id="bloco-o-que-fazer" hidden>
+            <h3 class="rotulo-caps">O que fazer agora</h3>
+            <ul id="lista-o-que-fazer" class="lista-o-que-fazer"></ul>
+          </div>
+
           <div class="acoes-resultado">
-            <a id="link-ja-cai" href="ja-cai.html" data-navegar-1s="ja-cai.html" class="link-emergencia" hidden>
+            <a id="link-ja-cai" href="ja-cai.html" class="link-emergencia" hidden>
               <span>Já caí no golpe. O que fazer agora?</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14" />
@@ -177,7 +199,7 @@
       <h2 id="titulo-natal" class="secao-titulo" style="margin-top: 8px;">Golpes de fim de ano</h2>
       <p class="secao-subtitulo">Exemplos fictícios comuns em dezembro e início de janeiro. Clique em Testar exemplo para analisar.</p>
 
-      <ul class="grade-exemplos">
+      <ul class="grade-exemplos grade-natal">
         <li>
           <div class="card card-entrada" style="padding: 14px;">
             <strong>Falsa entrega / encomenda taxada</strong>
@@ -246,7 +268,7 @@
 
     <section aria-labelledby="titulo-exemplos">
       <h2 id="titulo-exemplos" class="secao-titulo">Ou teste com um exemplo</h2>
-      <p class="secao-subtitulo">Exemplos fictícios dos golpes mais comuns. Passe o mouse para prévia e toque em um cartão para analisar.</p>
+      <p class="secao-subtitulo">Exemplos fictícios dos golpes mais comuns. Toque ou clique em um cartão para analisar.<span class="so-mouse"> Passe o mouse por cima para ver uma prévia.</span></p>
 
       <ul class="grade-exemplos">
         <li>
@@ -320,7 +342,7 @@
             <span class="icone-exemplo" aria-hidden="true">5</span>
             <span>
               <span class="exemplo-titulo">Taxa de entrega</span>
-              <span class="exemplo-resumo">Aviso de Entrega: sua encomenda está retida na alfândega. Pague a taxa de liberação de R$ 47,90 hoje para não perder o pacote. Último aviso! Gere a 2ª via em https://bit.ly/taxa-pacote-ficticio</span>
+              <span class="exemplo-resumo">Aviso de Entrega: sua encomenda está retida na alfândega. Pague a taxa de liberação de R$ 47,90 hoje para não perder o pacote. Último aviso! Gere a 2ª via em https://bit.ly/exemplo/taxa-pacote</span>
             </span>
           </button>
         </li>
@@ -344,15 +366,15 @@
   </main>
 
   <nav class="barra-inferior" aria-label="Navegação no celular">
-    <a href="index.html" class="aba-mobile ativo" data-navegar-1s="index.html"><span>Analisar</span></a>
-    <a href="simulador.html" class="aba-mobile" data-navegar-1s="simulador.html"><span>Simulador</span></a>
-    <a href="familia.html" class="aba-mobile" data-navegar-1s="familia.html"><span>Família</span></a>
-    <a href="ja-cai.html" class="aba-mobile" data-navegar-1s="ja-cai.html"><span>Já caí</span></a>
+    <a href="index.html" class="aba-mobile ativo"><span>Analisar</span></a>
+    <a href="simulador.html" class="aba-mobile"><span>Simulador</span></a>
+    <a href="familia.html" class="aba-mobile"><span>Família</span></a>
+    <a href="ja-cai.html" class="aba-mobile"><span>Já caí</span></a>
   </nav>
 
   <footer class="rodape">
     <div class="container">
-      <p><strong>Golpe Zero</strong> • Todos os exemplos são <strong>100% fictícios</strong> e nada do que você envia fica salvo.</p>
+      <p><strong>Golpe Zero</strong> • Todos os exemplos são <strong>100% fictícios</strong> e o Golpe Zero não guarda o que você digita.</p>
     </div>
   </footer>
 

@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#2B5CFF" />
   <title>Golpe Zero — Simulador de golpes</title>
+  <meta name="description" content="Treine com mensagens fictícias e veja se você reconhece um golpe. São 5 cenários por rodada, com a explicação de cada resposta." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Golpe Zero" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Golpe Zero — Simulador de golpes" />
+  <meta property="og:description" content="Treine com mensagens fictícias e veja se você reconhece um golpe. São 5 cenários por rodada, com a explicação de cada resposta." />
+  <meta property="og:url" content="https://golpe-zero-rj.com.br/simulador.html" />
+  <meta property="og:image" content="https://golpe-zero-rj.com.br/img/og-golpe-zero.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Golpe Zero: recebeu uma mensagem estranha? Veja na hora se há sinais de golpe." />
+  <meta name="twitter:card" content="summary_large_image" />
   <script>
     if (location.protocol !== "file:") {
       const linkManifest = document.createElement("link");
@@ -13,12 +25,6 @@
       document.head.appendChild(linkManifest);
     }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='8' width='46' height='40' rx='12' fill='%232B5CFF'/%3E%3Cpolygon points='14,48 26,48 14,58' fill='%232B5CFF'/%3E%3Cpath d='M19 29l7 7 13-14' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='16' r='10' fill='%231FA35B' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="css/style.css" />
   <style>
@@ -32,11 +38,10 @@
       --azul: #2B5CFF;
       --azul-escuro: #1E44D6;
       --azul-claro: #EAF0FF;
-      --verde: #1FA35B;
+      --verde: #16804A;
       --verde-claro: #E6F6EC;
       --vermelho: #E5484D;
       --vermelho-claro: #FDECEC;
-      font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
     body.simulador-exp .nav-link.ativo {
@@ -337,9 +342,10 @@
   </style>
 </head>
 <body class="simulador-exp">
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <div class="topo-interno container">
-      <a href="index.html" class="marca" data-navegar-1s="index.html">
+      <a href="index.html" class="marca">
         <span class="logo-balao" aria-hidden="true">
           <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
             <rect x="6" y="8" width="46" height="40" rx="12" fill="#2B5CFF" />
@@ -352,20 +358,20 @@
       </a>
 
       <nav class="menu-desktop" aria-label="Navegação principal">
-        <a href="index.html" class="nav-link" data-navegar-1s="index.html">Analisador</a>
-        <a href="simulador.html" class="nav-link ativo" data-navegar-1s="simulador.html">Simulador</a>
-        <a href="familia.html" class="nav-link" data-navegar-1s="familia.html">Família</a>
-        <a href="ja-cai.html" class="nav-link" data-navegar-1s="ja-cai.html">Já caí no golpe</a>
+        <a href="index.html" class="nav-link">Analisador</a>
+        <a href="simulador.html" class="nav-link ativo">Simulador</a>
+        <a href="familia.html" class="nav-link">Família</a>
+        <a href="ja-cai.html" class="nav-link">Já caí no golpe</a>
       </nav>
 
       <div class="controles-topo" role="group" aria-label="Tamanho da letra">
-        <button type="button" id="btn-fonte-menos" class="btn-letra" title="Diminuir tamanho da letra">A-</button>
-        <button type="button" id="btn-fonte-mais" class="btn-letra" title="Aumentar tamanho da letra">A+</button>
+        <button type="button" id="btn-fonte-menos" class="btn-letra" title="Diminuir tamanho da letra" aria-label="Diminuir tamanho da letra">A-</button>
+        <button type="button" id="btn-fonte-mais" class="btn-letra" title="Aumentar tamanho da letra" aria-label="Aumentar tamanho da letra">A+</button>
       </div>
     </div>
   </header>
 
-  <main class="container principal">
+  <main id="conteudo" class="container principal" tabindex="-1">
     <section class="hero">
       <p class="selo-privacidade">Treino interativo • 5 cenários por rodada</p>
       <h1>É golpe ou não?</h1>
@@ -435,15 +441,15 @@
   </main>
 
   <nav class="barra-inferior" aria-label="Navegação no celular">
-    <a href="index.html" class="aba-mobile" data-navegar-1s="index.html"><span>Analisar</span></a>
-    <a href="simulador.html" class="aba-mobile ativo" data-navegar-1s="simulador.html"><span>Simulador</span></a>
-    <a href="familia.html" class="aba-mobile" data-navegar-1s="familia.html"><span>Família</span></a>
-    <a href="ja-cai.html" class="aba-mobile" data-navegar-1s="ja-cai.html"><span>Já caí</span></a>
+    <a href="index.html" class="aba-mobile"><span>Analisar</span></a>
+    <a href="simulador.html" class="aba-mobile ativo"><span>Simulador</span></a>
+    <a href="familia.html" class="aba-mobile"><span>Família</span></a>
+    <a href="ja-cai.html" class="aba-mobile"><span>Já caí</span></a>
   </nav>
 
   <footer class="rodape">
     <div class="container">
-      <p><strong>Golpe Zero</strong> • Todos os exemplos são <strong>100% fictícios</strong> e nada do que você envia fica salvo.</p>
+      <p><strong>Golpe Zero</strong> • Todos os exemplos são <strong>100% fictícios</strong> e o Golpe Zero não guarda o que você digita.</p>
     </div>
   </footer>
 
@@ -460,26 +466,18 @@
         try { localStorage.setItem(CHAVE_FONTE, String(idxFonte)); } catch (_e) {}
       }
 
+      // Mesmo tamanho inicial das outras páginas (112,5%) e valor salvo validado.
+      let idxSalvo = 1;
       try {
-        const s = localStorage.getItem(CHAVE_FONTE);
-        if (s !== null) aplicarFonte(Number(s));
+        const s = Number(localStorage.getItem(CHAVE_FONTE));
+        if (localStorage.getItem(CHAVE_FONTE) !== null && Number.isInteger(s)) idxSalvo = s;
       } catch (_e) {}
+      aplicarFonte(idxSalvo);
 
       const menos = document.getElementById("btn-fonte-menos");
       const mais = document.getElementById("btn-fonte-mais");
       if (menos) menos.addEventListener("click", () => aplicarFonte(idxFonte - 1));
       if (mais) mais.addEventListener("click", () => aplicarFonte(idxFonte + 1));
-
-      const prefereMenosMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.querySelectorAll("a[data-navegar-1s]").forEach((link) => {
-        link.addEventListener("click", (ev) => {
-          const destino = link.getAttribute("data-navegar-1s") || link.getAttribute("href");
-          if (!destino || ev.metaKey || ev.ctrlKey || ev.shiftKey || prefereMenosMovimento) return;
-          ev.preventDefault();
-          document.body.classList.add("trocando-titulo");
-          setTimeout(() => { window.location.href = destino; }, 1000);
-        });
-      });
 
       const BANCO_25_CENARIOS = [
         { golpe: true, remetente: "Número desconhecido", texto: "Oi mãe, perdi meu celular e esse é meu novo número. Faz um Pix urgente de R$ 850 pra conta do meu amigo antes das 16h.", explicacao: "Falso parente: troca de número, urgência e Pix para terceiro." },
@@ -487,7 +485,7 @@
         { golpe: true, remetente: "Alerta SMS", texto: "ALERTA BANCO EXEMPLO: Compra de R$ 2.490 no cartão. Clique agora em http://banco-seguro-alerta-br.xyz/cancelar para evitar bloqueio.", explicacao: "Falsa central: domínio fora do banco oficial e pressão por bloqueio." },
         { golpe: true, remetente: "Contato desconhecido", texto: "Fiz um Pix errado pra você e o comprovante está agendado. Devolve o valor nessa chave aleatória por favor.", explicacao: "Pix agendado: comprovante agendado não garante dinheiro na conta." },
         { golpe: false, remetente: "Aviso do aplicativo", texto: "Fatura do mês disponível no aplicativo oficial do seu banco. Você pode conferir o PDF diretamente na aba Cartões.", explicacao: "Padrão seguro: direciona para o app oficial sem links encurtados." },
-        { golpe: true, remetente: "Rastreio • SMS", texto: "Aviso de Entrega: encomenda retida na alfândega. Pague R$ 47,90 hoje em https://bit.ly/taxa-pacote-ficticio.", explicacao: "Taxa falsa de entrega com link encurtado e prazo artificial." },
+        { golpe: true, remetente: "Rastreio • SMS", texto: "Aviso de Entrega: encomenda retida na alfândega. Pague R$ 47,90 hoje em https://bit.ly/exemplo/taxa-pacote.", explicacao: "Taxa falsa de entrega com link encurtado e prazo artificial." },
         { golpe: true, remetente: "Promoção • WhatsApp", texto: "PARABENS!! Você ganhou R$ 15.000 no Pix! Acesse http://resgate-premio-hoje.top e confirme seu código SMS.", explicacao: "Prêmio falso e coleta de código SMS." },
         { golpe: false, remetente: "Condomínio Residencial Sul", texto: "Condomínio Residencial Sul: a assembleia ordinária será na quinta-feira, às 19h30, no salão de festas. Pauta enviada no mural.", explicacao: "Comunicado rotineiro sem cobrança avulsa ou link suspeito." },
         { golpe: true, remetente: "Suporte Técnico", texto: "Suporte Técnico: seu WhatsApp será suspenso em 2 horas. Envie o código de 6 dígitos que acabou de chegar.", explicacao: "Tentativa de clonagem de conta via código 2FA." },
@@ -520,6 +518,22 @@
         return copia;
       }
 
+      // Algumas mensagens do exemplos.json são versões quase iguais às do banco fixo.
+      // Compara as palavras de 4+ letras: se mais de 1/3 delas forem as mesmas, é a mesma mensagem.
+      function palavrasDe(texto) {
+        const semAcento = String(texto).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        return new Set((semAcento.match(/[a-z0-9]+/g) || []).filter((p) => p.length >= 4));
+      }
+
+      function mensagemParecida(a, b) {
+        const pa = palavrasDe(a);
+        const pb = palavrasDe(b);
+        let comuns = 0;
+        pa.forEach((p) => { if (pb.has(p)) comuns += 1; });
+        const total = pa.size + pb.size - comuns;
+        return total > 0 && comuns / total >= 0.34;
+      }
+
       function sortearCincoCenarios(pool) {
         const base = Array.isArray(pool) && pool.length >= QTD_RODADA ? pool : BANCO_25_CENARIOS;
         const selecionados = embaralhar(base).slice(0, QTD_RODADA);
@@ -527,11 +541,10 @@
         const temSeguro = selecionados.some((c) => !c.golpe);
         if (temGolpe && temSeguro) return selecionados.slice(0, QTD_RODADA);
 
-        const golpes = base.filter((c) => c.golpe);
-        const seguros = base.filter((c) => !c.golpe);
-        if (golpes.length > 0 && seguros.length > 0) {
-          selecionados[0] = embaralhar(golpes)[0];
-          selecionados[1] = embaralhar(seguros)[0];
+        // Todas do mesmo tipo: troca só uma pelo tipo que faltou (assim não repete mensagem na rodada).
+        const faltando = base.filter((c) => c.golpe !== selecionados[0].golpe);
+        if (faltando.length > 0) {
+          selecionados[0] = embaralhar(faltando)[0];
         }
         return embaralhar(selecionados).slice(0, QTD_RODADA);
       }
@@ -649,10 +662,14 @@
       elBtnSeguro.addEventListener("click", () => responder(false));
 
       document.addEventListener("keydown", (ev) => {
-        if (ev.target && ["INPUT", "TEXTAREA"].includes(ev.target.tagName)) return;
+        if (ev.target && ["INPUT", "TEXTAREA", "SELECT"].includes(ev.target.tagName)) return;
         const jaRespondido = respostasRodada[atual] !== null;
         if (!jaRespondido && ev.key === "1") responder(true);
         if (!jaRespondido && ev.key === "2") responder(false);
+        // Enter/Espaço só avançam quando o foco não está num botão ou link:
+        // com o foco em "Voltar" ou num item do menu, a tecla faz o que o elemento faz.
+        const controle = ev.target && ev.target.closest ? ev.target.closest("button, a, [role='button']") : null;
+        if (controle && controle !== elBtnGolpe && controle !== elBtnSeguro) return;
         if (jaRespondido && (ev.key === "Enter" || ev.key === " ") && !elBtnProx.hidden && !elBtnProx.disabled) {
           ev.preventDefault();
           elBtnProx.click();
@@ -679,11 +696,16 @@
           .then((lista) => {
             if (Array.isArray(lista) && lista.length > 0) {
               lista.forEach((ex) => {
+                if (!ex || !ex.texto || poolCenarios.some((c) => mensagemParecida(c.texto, ex.texto))) return;
+                // O remetente mostra só o canal (WhatsApp, SMS...). Antes mostrava o tipo do
+                // exemplo ("Legítima (aviso de consulta)"), o que entregava a resposta.
+                const ehGolpe = typeof ex.eh_golpe === "boolean" ? ex.eh_golpe : !/leg[íi]tima/i.test(String(ex.tipo || ""));
+                const tipo = String(ex.tipo || "Exemplo educativo").replace(/^leg[íi]tima\s*\(([^)]*)\)\s*$/i, "$1");
                 poolCenarios.push({
-                  remetente: ex.tipo || "Exemplo",
-                  golpe: !/leg[íi]tima|segura|consulta/i.test(String(ex.tipo || "")),
+                  remetente: ex.canal || "Mensagem recebida",
+                  golpe: ehGolpe,
                   texto: ex.texto,
-                  explicacao: `Categoria: ${ex.tipo || "Exemplo educativo"}.`
+                  explicacao: ehGolpe ? `Golpe: ${tipo}.` : `Mensagem legítima: ${tipo}.`
                 });
               });
               cenarios = sortearCincoCenarios(poolCenarios);

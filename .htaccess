@@ -9,3 +9,12 @@
 
 # Garante UTF-8 nos arquivos HTML, CSS, JS, JSON e PHP
 AddDefaultCharset UTF-8
+
+# Nao lista o conteudo das pastas
+Options -Indexes
+
+# Bloqueia a pasta .git e arquivos de configuracao, caso tenham sido enviados por engano
+RedirectMatch 404 /\.git
+<FilesMatch "^(golpe-zero\.env|\.env.*)$">
+  Require all denied
+</FilesMatch>

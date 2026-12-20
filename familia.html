@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#2B5CFF" />
   <title>Golpe Zero — Palavra-código da família</title>
+  <meta name="description" content="Combine uma palavra-código com a sua família para se proteger do golpe do falso parente e da voz clonada." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Golpe Zero" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Golpe Zero — Palavra-código da família" />
+  <meta property="og:description" content="Combine uma palavra-código com a sua família para se proteger do golpe do falso parente e da voz clonada." />
+  <meta property="og:url" content="https://golpe-zero-rj.com.br/familia.html" />
+  <meta property="og:image" content="https://golpe-zero-rj.com.br/img/og-golpe-zero.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Golpe Zero: recebeu uma mensagem estranha? Veja na hora se há sinais de golpe." />
+  <meta name="twitter:card" content="summary_large_image" />
   <script>
     if (location.protocol !== "file:") {
       const linkManifest = document.createElement("link");
@@ -17,9 +29,10 @@
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
   <header class="topo">
     <div class="topo-interno container">
-      <a href="index.html" class="marca" data-navegar-1s="index.html">
+      <a href="index.html" class="marca">
         <span class="logo-balao" aria-hidden="true">
           <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
             <rect x="6" y="8" width="46" height="40" rx="12" fill="#2B5CFF" />
@@ -32,20 +45,20 @@
       </a>
 
       <nav class="menu-desktop" aria-label="Navegação principal">
-        <a href="index.html" class="nav-link" data-navegar-1s="index.html">Analisador</a>
-        <a href="simulador.html" class="nav-link" data-navegar-1s="simulador.html">Simulador</a>
-        <a href="familia.html" class="nav-link ativo" data-navegar-1s="familia.html">Família</a>
-        <a href="ja-cai.html" class="nav-link" data-navegar-1s="ja-cai.html">Já caí no golpe</a>
+        <a href="index.html" class="nav-link">Analisador</a>
+        <a href="simulador.html" class="nav-link">Simulador</a>
+        <a href="familia.html" class="nav-link ativo">Família</a>
+        <a href="ja-cai.html" class="nav-link">Já caí no golpe</a>
       </nav>
 
       <div class="controles-topo" role="group" aria-label="Tamanho da letra">
-        <button type="button" id="btn-fonte-menos" class="btn-letra" title="Diminuir tamanho da letra">A-</button>
-        <button type="button" id="btn-fonte-mais" class="btn-letra" title="Aumentar tamanho da letra">A+</button>
+        <button type="button" id="btn-fonte-menos" class="btn-letra" title="Diminuir tamanho da letra" aria-label="Diminuir tamanho da letra">A-</button>
+        <button type="button" id="btn-fonte-mais" class="btn-letra" title="Aumentar tamanho da letra" aria-label="Aumentar tamanho da letra">A+</button>
       </div>
     </div>
   </header>
 
-  <main class="container principal">
+  <main id="conteudo" class="container principal" tabindex="-1">
     <section class="hero">
       <p class="selo-privacidade">Prevenção • Golpe do falso parente e voz clonada</p>
       <h1>Palavra-código da família</h1>
@@ -59,7 +72,7 @@
       <input
         type="text"
         id="input-palavra"
-        placeholder="Ex.: Cafune-42"
+        placeholder="Ex.: uma palavra que só a família conhece"
         style="width: 100%; margin-top: 8px; padding: 12px 14px; border: 1px solid #d7dfec; border-radius: 12px; font-size: 1rem;"
       />
 
@@ -88,10 +101,10 @@
   </main>
 
   <nav class="barra-inferior" aria-label="Navegação no celular">
-    <a href="index.html" class="aba-mobile" data-navegar-1s="index.html"><span>Analisar</span></a>
-    <a href="simulador.html" class="aba-mobile" data-navegar-1s="simulador.html"><span>Simulador</span></a>
-    <a href="familia.html" class="aba-mobile ativo" data-navegar-1s="familia.html"><span>Família</span></a>
-    <a href="ja-cai.html" class="aba-mobile" data-navegar-1s="ja-cai.html"><span>Já caí</span></a>
+    <a href="index.html" class="aba-mobile"><span>Analisar</span></a>
+    <a href="simulador.html" class="aba-mobile"><span>Simulador</span></a>
+    <a href="familia.html" class="aba-mobile ativo"><span>Família</span></a>
+    <a href="ja-cai.html" class="aba-mobile"><span>Já caí</span></a>
   </nav>
 
   <footer class="rodape">
