@@ -1,3 +1,9 @@
+/* Elementos com o atributo hidden ficam sempre escondidos, mesmo quando uma classe define display
+   (ex.: o link "Já caí no golpe", que só deve aparecer quando há risco). */
+[hidden] {
+  display: none !important;
+}
+
 :root {
   --bg: #e8edf6;
   --card: #ffffff;

@@ -473,9 +473,6 @@
         });
       }
 
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      }
     }
 
     const params = new URLSearchParams(window.location.search);
