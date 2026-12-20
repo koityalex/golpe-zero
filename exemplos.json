@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "ficticio": true,
+    "eh_golpe": true,
+    "tipo": "Falso parente (número novo)",
+    "canal": "WhatsApp",
+    "texto": "Oi mãe, perdi meu celular e esse é meu novo número. Salva aí! Preciso pagar um boleto urgente hoje antes das 16h e meu aplicativo travou, consegue fazer um Pix de R$ 850 pra conta do meu amigo? Amanhã te devolvo."
+  },
+  {
+    "id": 2,
+    "ficticio": true,
+    "eh_golpe": true,
+    "tipo": "Falsa central de banco",
+    "canal": "SMS",
+    "texto": "ALERTA BANCO EXEMPLO: Compra suspeita de R$ 2.490,00 detectada agora no seu cartão. Caso não reconheça, clique imediatamente para cancelar e evitar bloqueio da conta: http://banco-seguro-alerta-br.xyz/cancelar"
+  },
+  {
+    "id": 3,
+    "ficticio": true,
+    "eh_golpe": true,
+    "tipo": "Boleto ou taxa falsa",
+    "canal": "WhatsApp",
+    "texto": "Aviso de Entrega: sua encomenda está retida na alfândega. Pague a taxa de liberação de R$ 47,90 hoje para não perder o pacote. Último aviso! Gere a 2ª via em https://bit.ly/taxa-pacote-ficticio"
+  },
+  {
+    "id": 4,
+    "ficticio": true,
+    "eh_golpe": true,
+    "tipo": "Falso emprego / renda extra",
+    "canal": "WhatsApp",
+    "texto": "Olá! Selecionamos seu número para uma vaga de trabalho em casa. Ganhe de R$ 200 a R$ 500 por dia apenas para curtir vídeos! Vagas encerrando agora, clique aqui para falar com o RH: https://tinyurl.com/renda-facil-ficticio"
+  },
+  {
+    "id": 5,
+    "ficticio": true,
+    "eh_golpe": true,
+    "tipo": "Prêmio ou sorteio falso",
+    "canal": "SMS",
+    "texto": "PARABENS!! Você foi sorteado no aniversário da Rede Fictícia e ganhou um prêmio de R$ 15.000 no Pix! Para resgatar o valor agora, acesse http://resgate-premio-hoje.top e confirme seu código SMS."
+  },
+  {
+    "id": 6,
+    "ficticio": true,
+    "eh_golpe": true,
+    "tipo": "Golpe do Pix agendado / devolução",
+    "canal": "WhatsApp",
+    "texto": "Boa tarde! Fiz um Pix errado para sua conta por engano e o comprovante está agendado aqui. Você pode devolver o valor para essa outra chave aleatória urgente? Meu filho está no hospital, por favor me ajuda."
+  },
+  {
+    "id": 7,
+    "ficticio": true,
+    "eh_golpe": true,
+    "tipo": "Falsa loja ou promoção",
+    "canal": "Instagram / WhatsApp",
+    "texto": "QUEIMA DE ESTOQUE! Geladeira e TV Smart com 90% de desconto e frete grátis só hoje! Últimas 3 unidades, pague via Pix com confirmação imediata em http://loja-mega-promo-br.shop"
+  },
+  {
+    "id": 8,
+    "ficticio": true,
+    "eh_golpe": true,
+    "tipo": "Roubo de código de verificação",
+    "canal": "WhatsApp",
+    "texto": "Oi, aqui é da equipe de segurança do aplicativo. Detectamos uma tentativa de invasão no seu cadastro. Para sua proteção, me passa o código de verificação de 6 dígitos que acabou de chegar no seu SMS agora."
+  },
+  {
+    "id": 9,
+    "ficticio": true,
+    "eh_golpe": true,
+    "tipo": "Falsa ameaça / CPF suspenso",
+    "canal": "SMS",
+    "texto": "URGENTE: Seu CPF será suspenso e você será negativado por pendência em aberto. Evite processo judicial e bloqueio de conta pagando o boleto em http://regulariza-cpf-agora.online"
+  },
+  {
+    "id": 10,
+    "ficticio": true,
+    "eh_golpe": true,
+    "tipo": "Falso boleto de serviço",
+    "canal": "E-mail",
+    "texto": "Prezado cliente, sua fatura de internet está vencida. Para evitar o cancelamento definitivo do sinal hoje às 18h, pague este novo boleto com desconto exclusivo via Pix na chave aleatória abaixo."
+  },
+  {
+    "id": 11,
+    "ficticio": true,
+    "eh_golpe": false,
+    "tipo": "Legítima (aviso de consulta)",
+    "canal": "WhatsApp",
+    "texto": "Olá! Aqui é da Clínica Saúde Fictícia. Lembrando que sua consulta com o Dr. Carlos está confirmada para amanhã, às 14h30. Caso precise remarcar, responda esta mensagem ou ligue na recepção."
+  },
+  {
+    "id": 12,
+    "ficticio": true,
+    "eh_golpe": false,
+    "tipo": "Legítima (família no dia a dia)",
+    "canal": "WhatsApp",
+    "texto": "Oi mãe, tudo bem? Domingo vamos almoçar aí por volta do meio-dia. Quer que eu leve a sobremesa? Depois me avisa com calma."
+  },
+  {
+    "id": 13,
+    "ficticio": true,
+    "eh_golpe": false,
+    "tipo": "Legítima (lembrete de fatura sem link suspeito)",
+    "canal": "SMS",
+    "texto": "Banco Exemplo: Sua fatura fechou. O valor e o código de barras estão disponíveis diretamente no aplicativo oficial do banco. Em caso de dúvidas, ligue no telefone atrás do seu cartão."
+  },
+  {
+    "id": 14,
+    "ficticio": true,
+    "eh_golpe": false,
+    "tipo": "Legítima (entrega de pedido)",
+    "canal": "SMS",
+    "texto": "Livraria Fictícia: Seu pedido #4821 saiu para entrega e deve chegar hoje até as 19h. Não solicitamos pagamento de taxas adicionais na porta."
+  },
+  {
+    "id": 15,
+    "ficticio": true,
+    "eh_golpe": false,
+    "tipo": "Legítima (aviso de condomínio)",
+    "canal": "WhatsApp",
+    "texto": "Bom dia, moradores! A manutenção da caixa d'água do Bloco B acontecerá na quinta-feira, das 9h às 13h. Mais informações estão no quadro de avisos da portaria."
+  }
+]

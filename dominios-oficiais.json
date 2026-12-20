@@ -1,0 +1,16 @@
+[
+  { "marca": "Banco do Brasil", "dominios": ["bb.com.br"] },
+  { "marca": "Caixa", "dominios": ["caixa.gov.br"] },
+  { "marca": "Bradesco", "dominios": ["bradesco.com.br", "banco.bradesco"] },
+  { "marca": "Itaú", "dominios": ["itau.com.br"] },
+  { "marca": "Santander", "dominios": ["santander.com.br"] },
+  { "marca": "Nubank", "dominios": ["nubank.com.br"] },
+  { "marca": "Inter", "dominios": ["bancointer.com.br", "inter.co"] },
+  { "marca": "Mercado Pago", "dominios": ["mercadopago.com.br", "mercadolivre.com.br"] },
+  { "marca": "Gov.br", "dominios": ["gov.br"] },
+  { "marca": "Banco Central", "dominios": ["bcb.gov.br"] },
+  { "marca": "Correios", "dominios": ["correios.com.br"] },
+  { "marca": "Amazon", "dominios": ["amazon.com.br"] },
+  { "marca": "Magalu", "dominios": ["magazineluiza.com.br"] },
+  { "marca": "Shopee", "dominios": ["shopee.com.br"] }
+]
