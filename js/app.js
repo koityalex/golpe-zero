@@ -3,7 +3,6 @@
 
   const CHAVE_FONTE = "golpe_zero_escala_fonte";
   const NIVEIS_FONTE = [1, 1.125, 1.25];
-  const DELAY_NAVEGACAO_MS = 1000;
 
   const elTexto = document.getElementById("texto-entrada");
   const elBtnAnalisar = document.getElementById("btn-analisar");
@@ -34,6 +33,8 @@
   const elMensagemMarcada = document.getElementById("mensagem-marcada");
   const elBlocoSinais = document.getElementById("bloco-sinais");
   const elListaSinais = document.getElementById("lista-sinais");
+  const elBlocoOQueFazer = document.getElementById("bloco-o-que-fazer");
+  const elListaOQueFazer = document.getElementById("lista-o-que-fazer");
   const elLinkJaCai = document.getElementById("link-ja-cai");
   const elBtnWhatsapp = document.getElementById("btn-whatsapp");
   const elBtnCopiarResumo = document.getElementById("btn-copiar-resumo");
@@ -50,7 +51,7 @@
   const EXEMPLOS_FALLBACK = [
     { id: 1, tipo: "Falso parente", texto: "Oi mãe, perdi meu celular e esse é meu novo número. Salva aí! Preciso pagar um boleto urgente hoje antes das 16h e meu aplicativo travou, consegue fazer um Pix de R$ 850 pra conta do meu amigo? Amanhã te devolvo." },
     { id: 2, tipo: "Falsa central", texto: "ALERTA BANCO EXEMPLO: Compra suspeita de R$ 2.490,00 detectada agora no seu cartão. Caso não reconheça, clique imediatamente para cancelar e evitar bloqueio da conta: http://banco-seguro-alerta-br.xyz/cancelar" },
-    { id: 3, tipo: "Taxa de entrega", texto: "Aviso de Entrega: sua encomenda está retida na alfândega. Pague a taxa de liberação de R$ 47,90 hoje para não perder o pacote. Último aviso! Gere a 2ª via em https://bit.ly/taxa-pacote-ficticio" },
+    { id: 3, tipo: "Taxa de entrega", texto: "Aviso de Entrega: sua encomenda está retida na alfândega. Pague a taxa de liberação de R$ 47,90 hoje para não perder o pacote. Último aviso! Gere a 2ª via em https://bit.ly/exemplo/taxa-pacote" },
     { id: 5, tipo: "Prêmio falso", texto: "PARABENS!! Você foi sorteado no aniversário da Rede Fictícia e ganhou um prêmio de R$ 15.000 no Pix! Para resgatar o valor agora, acesse http://resgate-premio-hoje.top e confirme seu código SMS." },
     { id: 6, tipo: "Pix agendado", texto: "Boa tarde! Fiz um Pix errado para sua conta por engano e o comprovante está agendado aqui. Você pode devolver o valor para essa outra chave aleatória urgente? Meu filho está no hospital, por favor me ajuda." },
     { id: 11, tipo: "Legítima", texto: "Olá! Aqui é da Clínica Saúde Fictícia. Lembrando que sua consulta com o Dr. Carlos está confirmada para amanhã, às 14h30. Caso precise remarcar, responda esta mensagem ou ligue na recepção." },
@@ -63,21 +64,6 @@
 
   const prefereMenosMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  document.querySelectorAll("a[data-navegar-1s]").forEach((link) => {
-    link.addEventListener("click", (ev) => {
-      const destino = link.getAttribute("data-navegar-1s") || link.getAttribute("href");
-      if (!destino || ev.metaKey || ev.ctrlKey || ev.shiftKey || prefereMenosMovimento) return;
-      ev.preventDefault();
-      document.body.classList.add("trocando-titulo");
-      if (elStatus) {
-        elStatus.hidden = false;
-        elStatus.textContent = "Abrindo página…";
-      }
-      setTimeout(() => {
-        window.location.href = destino;
-      }, DELAY_NAVEGACAO_MS);
-    });
-  });
 
   function aplicarEscalaFonte(novoIndice) {
     indiceFonte = Math.max(0, Math.min(NIVEIS_FONTE.length - 1, novoIndice));
@@ -163,7 +149,10 @@
       const rx = new RegExp(regra.regex.source, flags);
       let m;
       while ((m = rx.exec(textoOriginal)) !== null) {
-        if (m[0] && m[0].length > 0) intervalos.push({ inicio: m.index, fim: m.index + m[0].length });
+        // As regras guardam o termo no grupo 1 (o grupo 0 pode incluir o espaço antes dele).
+        const trecho = m[1] || m[0];
+        const inicio = m.index + (m[1] ? m[0].lastIndexOf(m[1]) : 0);
+        if (trecho && trecho.length > 0) intervalos.push({ inicio, fim: inicio + trecho.length });
         if (m.index === rx.lastIndex) rx.lastIndex += 1;
       }
     }
@@ -201,10 +190,33 @@
     return sinais.map((item) => (typeof item === "string" ? { titulo: item, explicacao: "" } : item && typeof item === "object" ? { titulo: String(item.titulo || "Sinal identificado"), explicacao: String(item.explicacao || "") } : null)).filter(Boolean);
   }
 
+  function faixa(nota) {
+    return nota >= 70 ? 2 : nota >= 31 ? 1 : 0;
+  }
+
+  function escolherOrientacoes(regrasRes, iaRes, notaFinal) {
+    const notaIa = Number(iaRes.risco);
+    const daIa = Array.isArray(iaRes.o_que_fazer) ? iaRes.o_que_fazer.map(String).filter((t) => t.trim() !== "") : [];
+    if (daIa.length > 0 && Number.isFinite(notaIa) && faixa(notaIa) === faixa(notaFinal)) return daIa;
+    if (faixa(Number(regrasRes.risco) || 0) === faixa(notaFinal) && Array.isArray(regrasRes.o_que_fazer)) return regrasRes.o_que_fazer;
+    return typeof window.orientacoesPorRisco === "function" ? window.orientacoesPorRisco(notaFinal) : regrasRes.o_que_fazer || [];
+  }
+
   function combinarResultados(regrasRes, iaRes) {
     const notaRegras = Number(regrasRes.risco) || 0;
     const notaIa = Number(iaRes.risco);
-    const notaFinal = Number.isFinite(notaIa) ? Math.max(0, Math.min(100, Math.round(notaRegras * 0.4 + notaIa * 0.6))) : notaRegras;
+    // Regra da nota final:
+    // - se uma das duas análises (regras ou IA) vê "Golpe provável" (70+), vale a mais alta;
+    //   assim a IA não "dilui" um golpe que as regras pegaram, nem o contrário, e um texto
+    //   escrito para enganar a IA não consegue baixar a nota das regras;
+    // - nos demais casos, média ponderada (40% regras + 60% IA);
+    // - sinais críticos das regras (link imitando banco, pedido de código) têm nota mínima.
+    let notaFinal = notaRegras;
+    if (Number.isFinite(notaIa)) {
+      const ia = Math.max(0, Math.min(100, notaIa));
+      notaFinal = notaRegras >= 70 || ia >= 70 ? Math.max(notaRegras, ia) : Math.round(notaRegras * 0.4 + ia * 0.6);
+    }
+    notaFinal = Math.max(0, Math.min(100, Math.max(notaFinal, Number(regrasRes.piso) || 0)));
     const sinaisCombinados = [];
     const vistos = new Set();
     for (const s of [...normalizarSinais(iaRes.sinais), ...normalizarSinais(regrasRes.sinais)]) {
@@ -216,16 +228,20 @@
     }
     return {
       risco: notaFinal,
+      soChavePix: Boolean(regrasRes.soChavePix) && notaFinal < 31,
       tipo: iaRes.tipo && String(iaRes.tipo).trim() !== "" ? String(iaRes.tipo).trim() : regrasRes.tipo,
       sinais: sinaisCombinados,
-      o_que_fazer: Array.isArray(iaRes.o_que_fazer) && iaRes.o_que_fazer.length > 0 ? iaRes.o_que_fazer.map(String) : regrasRes.o_que_fazer
+      // As orientações da IA só valem quando a nota final está na mesma faixa da nota da IA;
+      // senão (por exemplo, as regras pegaram um golpe que a IA não viu), valem as da faixa final.
+      o_que_fazer: escolherOrientacoes(regrasRes, iaRes, notaFinal)
     };
   }
 
   async function consultarProxyIA(texto) {
     if (window.location.protocol === "file:") throw new Error("file:// sem proxy PHP");
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 10000);
+    // O PHP desiste da IA em 8 s; o navegador espera até 12 s para dar tempo de a resposta chegar.
+    const timer = setTimeout(() => controller.abort(), 12000);
     try {
       const resp = await fetch("api/analisar.php", {
         method: "POST",
@@ -233,9 +249,9 @@
         body: JSON.stringify({ texto }),
         signal: controller.signal
       });
-      clearTimeout(timer);
       if (!resp.ok) throw new Error("HTTP " + resp.status);
       const dados = await resp.json();
+      clearTimeout(timer);
       if (!dados || typeof dados.risco === "undefined") throw new Error("JSON inválido");
       return dados;
     } catch (err) {
@@ -259,11 +275,15 @@
     pararLeitura();
     const estado = definirEstadoVisual(res.risco);
     const sinais = normalizarSinais(res.sinais);
+    if (res.soChavePix && estado.classe === "seguro") {
+      estado.titulo = "Confira antes de pagar";
+      estado.subtitulo = "Só pela chave Pix não dá para saber se é golpe. Veja abaixo como conferir quem vai receber.";
+    }
 
     elResultadoTopo.className = "resultado-topo " + estado.classe;
     atualizarIconeResultado(estado.classe);
     elTituloResultado.textContent = estado.titulo;
-    const complementoTipo = estado.classe === "seguro" && sinais.length === 0 ? "" : ` (${res.tipo})`;
+    const complementoTipo = (estado.classe === "seguro" && sinais.length === 0) || res.soChavePix ? "" : ` (${res.tipo})`;
     elSubtituloResultado.textContent = `${estado.subtitulo}${complementoTipo}`;
 
     elNotaRisco.textContent = String(res.risco);
@@ -300,6 +320,18 @@
       });
     }
 
+    // Orientações do que fazer agora (antes só iam para o "Copiar resumo" e o WhatsApp).
+    const orientacoes = Array.isArray(res.o_que_fazer) ? res.o_que_fazer.map(String).filter((t) => t.trim() !== "") : [];
+    if (elListaOQueFazer && elBlocoOQueFazer) {
+      elListaOQueFazer.textContent = "";
+      orientacoes.forEach((texto) => {
+        const li = document.createElement("li");
+        li.textContent = texto;
+        elListaOQueFazer.appendChild(li);
+      });
+      elBlocoOQueFazer.hidden = orientacoes.length === 0;
+    }
+
     if (elLinkJaCai) elLinkJaCai.hidden = estado.classe === "seguro";
 
     const principaisSinais = sinais.slice(0, 3).map((s) => "• " + s.titulo).join("\n");
@@ -324,6 +356,10 @@
     elAvisoErro.hidden = true;
   }
 
+  // Cada análise ganha um número. Se a pessoa começar outra (por exemplo, tocando em um cartão de exemplo)
+  // antes de a primeira terminar, só a mais recente aparece, para o resultado bater com o texto do campo.
+  let numeroAnalise = 0;
+
   async function executarAnalise() {
     const texto = (elTexto.value || "").trim();
     if (!texto) {
@@ -332,6 +368,7 @@
       return;
     }
 
+    const minhaAnalise = ++numeroAnalise;
     limparErro();
     definirEstadoBotaoAnalisar(true);
     if (elStatus) {
@@ -344,14 +381,16 @@
 
     try {
       const [iaRes] = await Promise.all([consultarProxyIA(texto), atrasoMinimo]);
+      if (minhaAnalise !== numeroAnalise) return;
       renderizarResultado(combinarResultados(regrasRes, iaRes), texto);
-      if (elStatus) elStatus.textContent = "Análise concluída (Regras 40% + IA 60%).";
+      if (elStatus) elStatus.textContent = "Análise concluída (regras + IA).";
     } catch (_erro) {
       await atrasoMinimo;
+      if (minhaAnalise !== numeroAnalise) return;
       renderizarResultado(regrasRes, texto);
-      if (elStatus) elStatus.textContent = "Modo regras offline ativo.";
+      if (elStatus) elStatus.textContent = "Análise feita só pelas regras, sem a IA. Na dúvida, desconfie e confirme por outro canal.";
     } finally {
-      definirEstadoBotaoAnalisar(false);
+      if (minhaAnalise === numeroAnalise) definirEstadoBotaoAnalisar(false);
     }
   }
 
@@ -473,9 +512,6 @@
         });
       }
 
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      }
     }
 
     const params = new URLSearchParams(window.location.search);
@@ -484,6 +520,10 @@
       .filter(Boolean);
     if (partes.length > 0 && elTexto) {
       elTexto.value = partes.join("\n");
+      // Tira a mensagem compartilhada do endereço da página, para ela não ficar no histórico do navegador.
+      try {
+        window.history.replaceState(null, "", window.location.pathname);
+      } catch (_e) {}
       executarAnalise();
     }
   }

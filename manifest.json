@@ -1,7 +1,7 @@
 {
   "name": "Golpe Zero",
   "short_name": "Golpe Zero",
-  "description": "Analise mensagens, links e chaves Pix para identificar sinais de golpe. Nada fica salvo.",
+  "description": "Analise mensagens, links e chaves Pix para identificar sinais de golpe. Grátis e sem cadastro.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

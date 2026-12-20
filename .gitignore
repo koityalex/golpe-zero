@@ -1,0 +1,4 @@
+# Chave da API e configuracoes locais: nunca vao para o GitHub
+.env
+golpe-zero.env
+*.log

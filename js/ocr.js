@@ -61,7 +61,7 @@
     }
 
     elBtnEnviarPrint.disabled = true;
-    atualizarProgresso("Iniciando leitura do print (nada é enviado ao servidor)…", 5);
+    atualizarProgresso("Lendo o texto do print no seu aparelho…", 5);
 
     try {
       const Tesseract = await carregarTesseract();

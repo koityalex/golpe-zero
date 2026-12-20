@@ -32,6 +32,9 @@
     { marca: "Correios", slug: "correios", oficial: "correios.com.br" }
   ];
 
+  // Partes de endereço que não identificam marca nenhuma.
+  const PARTES_GENERICAS = new Set(["www", "com", "br", "net", "org", "app", "online", "site", "shop", "store"]);
+
   let listaOficial = DOMINIOS_FALLBACK;
 
   fetch("data/dominios-oficiais.json")
@@ -93,13 +96,18 @@
       if (/\.(xyz|top|click|tk|ml|ga|cf)$/i.test(host)) motivos.push("TLD incomum");
       if ((host.match(/-/g) || []).length >= 2) motivos.push("muitos hífens");
 
+      // A marca precisa aparecer como palavra inteira do endereço (separada por ponto ou hífen),
+      // e não como pedaço de outra palavra: "hobbybrasil" não imita o "bb" do Banco do Brasil,
+      // e "internacional" não imita o Inter. Erros de digitação ("bradescco", "nubamk") contam
+      // só em marcas com 5 letras ou mais, para não confundir palavras curtas.
       let marcaImitada = null;
-      const baseHost = host.split(".")[0];
+      const partesHost = host.split(/[.-]/).filter((p) => p && !PARTES_GENERICAS.has(p));
 
       for (const m of MARCAS_SLUGS) {
-        const contemSlug = host.includes(m.slug);
-        const dist = levenshtein(baseHost, m.slug);
-        if (contemSlug || (m.slug.length >= 4 && dist <= 2)) {
+        const exata = partesHost.includes(m.slug);
+        const limite = m.slug.length >= 7 ? 2 : m.slug.length >= 5 ? 1 : 0;
+        const parecida = limite > 0 && partesHost.some((p) => Math.abs(p.length - m.slug.length) <= limite && levenshtein(p, m.slug) <= limite);
+        if (exata || parecida) {
           marcaImitada = m;
           break;
         }

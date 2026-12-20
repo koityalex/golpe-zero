@@ -3,17 +3,28 @@
 
   const CHAVE_FONTE = "golpe_zero_escala_fonte";
   const NIVEIS_FONTE = [1, 1.125, 1.25];
-  const DELAY_NAVEGACAO_MS = 1000;
 
+  // A sugestão junta uma palavra desta lista com um número de 10 a 99, sorteados com crypto.getRandomValues.
+  // São 156 palavras x 90 números = 14.040 combinações. Mesmo assim, o melhor é a família trocar por uma palavra só dela.
   const PALAVRAS_SUGERIDAS = [
-    "Cafune-42",
-    "Girassol-19",
-    "Brisa-77",
-    "Porto-08",
-    "Estrela-64",
-    "Laranja-31",
-    "Marinho-55",
-    "Caminho-83"
+    "Abacate", "Abacaxi", "Acerola", "Agulha", "Alecrim", "Algodao", "Ameixa", "Amendoa", "Ancora",
+    "Antena", "Arara", "Areia", "Azeitona", "Bacia", "Balanco", "Baleia", "Bambu", "Banana",
+    "Barco", "Baunilha", "Besouro", "Biscoito", "Boliche", "Bolinha", "Boneca", "Borboleta",
+    "Bussola", "Cacau", "Cacto", "Caderno", "Cajueiro", "Camelo", "Canela", "Caneta", "Canoa",
+    "Capivara", "Caqui", "Caracol", "Carambola", "Carretel", "Castanha", "Cavaco", "Cebola",
+    "Cenoura", "Cereja", "Chaleira", "Chinelo", "Chocolate", "Cigarra", "Coqueiro", "Coruja",
+    "Cristal", "Dado", "Damasco", "Domino", "Escada", "Esquilo", "Estrela", "Farol", "Feijao",
+    "Figo", "Flauta", "Foguete", "Formiga", "Framboesa", "Gaivota", "Gaveta", "Girafa", "Girassol",
+    "Goiaba", "Golfinho", "Grilo", "Guarana", "Guitarra", "Hortela", "Iate", "Igarape", "Ipe",
+    "Jabuti", "Jabuticaba", "Jaca", "Janela", "Jangada", "Jasmim", "Joaninha", "Jujuba", "Lagarto",
+    "Lampiao", "Lanterna", "Laranja", "Lavanda", "Leque", "Limao", "Lontra", "Lua", "Macaxeira",
+    "Madeira", "Mamao", "Mandacaru", "Manga", "Maracuja", "Margarida", "Martelo", "Melancia",
+    "Mexerica", "Mochila", "Moranga", "Morango", "Novelo", "Orquidea", "Ostra", "Paca", "Pacoca",
+    "Palmito", "Pandeiro", "Panela", "Papagaio", "Passarinho", "Pepino", "Peteca", "Pinhao",
+    "Pipa", "Pipoca", "Pirulito", "Pitanga", "Polvo", "Pomar", "Quiabo", "Quindim", "Rabanete",
+    "Rapadura", "Relogio", "Rosquinha", "Sabia", "Sanfona", "Sapato", "Serrote", "Siri", "Sorvete",
+    "Tamarindo", "Tambor", "Tapioca", "Tartaruga", "Tatu", "Teclado", "Tijolo", "Tomate", "Tucano",
+    "Umbu", "Urubu", "Uva", "Vagalume", "Veleiro", "Violao", "Xicara", "Zabumba"
   ];
 
   const inputPalavra = document.getElementById("input-palavra");
@@ -27,7 +38,6 @@
   const btnFonteMais = document.getElementById("btn-fonte-mais");
 
   let indiceFonte = 1;
-  const prefereMenosMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function aplicarEscalaFonte(novoIndice) {
     indiceFonte = Math.max(0, Math.min(NIVEIS_FONTE.length - 1, novoIndice));
@@ -49,15 +59,6 @@
     aplicarEscalaFonte(1);
   }
 
-  document.querySelectorAll("a[data-navegar-1s]").forEach((link) => {
-    link.addEventListener("click", (ev) => {
-      const destino = link.getAttribute("data-navegar-1s") || link.getAttribute("href");
-      if (!destino || ev.metaKey || ev.ctrlKey || ev.shiftKey || prefereMenosMovimento) return;
-      ev.preventDefault();
-      document.body.classList.add("trocando-titulo");
-      setTimeout(() => { window.location.href = destino; }, DELAY_NAVEGACAO_MS);
-    });
-  });
 
   function desenharCartaoEmBranco() {
     if (!canvas || !canvas.getContext) return;
@@ -105,11 +106,30 @@
     ctx.textAlign = "left";
   }
 
+  let ultimaSugestao = "";
+
+  function numeroAleatorio(max) {
+    // Sorteio seguro quando o navegador permite; Math.random só como reserva.
+    if (window.crypto && window.crypto.getRandomValues) {
+      const limite = Math.floor(4294967296 / max) * max;
+      const buf = new Uint32Array(1);
+      do { window.crypto.getRandomValues(buf); } while (buf[0] >= limite);
+      return buf[0] % max;
+    }
+    return Math.floor(Math.random() * max);
+  }
+
   function sortearPalavraSugerida() {
-    const escolha = PALAVRAS_SUGERIDAS[Math.floor(Math.random() * PALAVRAS_SUGERIDAS.length)];
+    const atual = inputPalavra ? inputPalavra.value.trim() : "";
+    if (atual !== "" && atual !== ultimaSugestao &&
+        !window.confirm("Trocar a palavra que você digitou por uma sorteada?")) {
+      return;
+    }
+    const escolha = PALAVRAS_SUGERIDAS[numeroAleatorio(PALAVRAS_SUGERIDAS.length)] + "-" + (10 + numeroAleatorio(90));
+    ultimaSugestao = escolha;
     if (inputPalavra) inputPalavra.value = escolha;
     if (statusEl) {
-      statusEl.textContent = `Sugestão gerada na tela (${escolha}). Ela NÃO é impressa no cartão compartilhado.`;
+      statusEl.textContent = `Sugestão gerada na tela (${escolha}). Ela NÃO é impressa no cartão compartilhado. Se quiser, troque por uma palavra só da sua família.`;
     }
     desenharCartaoEmBranco();
   }

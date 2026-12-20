@@ -1,3 +1,9 @@
+/* Elementos com o atributo hidden ficam sempre escondidos, mesmo quando uma classe define display
+   (ex.: o link "Já caí no golpe", que só deve aparecer quando há risco). */
+[hidden] {
+  display: none !important;
+}
+
 :root {
   --bg: #e8edf6;
   --card: #ffffff;
@@ -8,7 +14,7 @@
   --azul: #2b5cff;
   --azul-escuro: #1d44cc;
   --azul-claro: #eef2ff;
-  --verde: #1fa35b;
+  --verde: #16804a;
   --verde-claro: #ecfdf3;
   --amarelo: #b45309;
   --amarelo-claro: #fffbeb;
@@ -41,8 +47,40 @@ body {
   transition: opacity 0.35s ease;
 }
 
-body.trocando-titulo {
-  opacity: 0.55;
+/* Botões e campos usam a mesma fonte do site (sem isso o navegador usa Arial em tamanho menor). */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Contorno de foco bem visível em tudo que recebe Tab (links, botões, campos). */
+:focus-visible {
+  outline: 3px solid #1d44cc;
+  outline-offset: 2px;
+}
+
+/* Link "Pular para o conteúdo": escondido até receber o foco pelo Tab. */
+.pular-conteudo {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: var(--azul);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pular-conteudo:focus {
+  top: 12px;
+}
+
+main:focus {
+  outline: none;
 }
 
 .container {
@@ -140,6 +178,12 @@ body.trocando-titulo {
 }
 
 .btn-letra {
+  /* 44x44 px no mínimo: área de toque confortável, principalmente para quem tem pouca firmeza nas mãos. */
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--borda);
   background: var(--card);
   color: var(--texto);
@@ -252,6 +296,14 @@ body.trocando-titulo {
   position: relative;
 }
 
+/* Aviso de privacidade logo abaixo da caixa de mensagem. */
+.aviso-ia {
+  margin: 10px 0 0;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
 textarea {
   width: 100%;
   min-height: 130px;
@@ -267,7 +319,8 @@ textarea {
 }
 
 textarea:focus {
-  outline: none;
+  outline: 3px solid #1d44cc;
+  outline-offset: 2px;
   border-color: var(--azul);
   background: #ffffff;
   box-shadow: 0 0 0 3px rgba(43, 92, 255, 0.14);
@@ -464,6 +517,7 @@ textarea:focus {
   background: var(--superficie-suave);
   border: 1px solid var(--borda);
   white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .mensagem-marcada mark {
@@ -471,6 +525,29 @@ textarea:focus {
   color: var(--texto);
   padding: 0 3px;
   border-radius: 4px;
+}
+
+/* Orientações do resultado: lista simples, com a marca de "seta" no lugar da bolinha. */
+.lista-o-que-fazer {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.lista-o-que-fazer li {
+  position: relative;
+  padding-left: 22px;
+  line-height: 1.45;
+}
+
+.lista-o-que-fazer li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--azul);
+  font-weight: 700;
 }
 
 .lista-sinais {
@@ -542,7 +619,7 @@ textarea:focus {
   margin: 12px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 12px;
 }
 
@@ -551,6 +628,15 @@ textarea:focus {
 }
 
 .span-full { grid-column: 1 / -1; }
+
+/* Modo Natal: no máximo 2 colunas (2 + 2 + o último em largura total), sem buraco na grade. */
+.grade-exemplos.grade-natal { grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.grade-natal > li > .card { height: 100%; box-sizing: border-box; }
+
+/* A dica de passar o mouse só aparece onde há mouse e o balão de prévia existe. */
+@media (hover: none), (max-width: 720px) {
+  .so-mouse { display: none; }
+}
 
 .card-exemplo {
   position: relative;
@@ -625,7 +711,7 @@ textarea:focus {
   flex-shrink: 0;
 }
 
-.exemplo-titulo { display: block; font-weight: 700; margin-bottom: 4px; }
+.exemplo-titulo { display: block; font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
 
 .exemplo-resumo {
   display: -webkit-box;
@@ -813,9 +899,12 @@ textarea:focus {
 .icone-girando { animation: girar 0.9s linear infinite; }
 @keyframes girar { to { transform: rotate(360deg); } }
 
-@media (max-width: 900px) {
-  .menu-desktop { overflow-x: auto; scrollbar-width: none; }
-  .menu-desktop::-webkit-scrollbar { display: none; }
+/* Abaixo de 860px os 4 itens do menu nao cabem ao lado da marca e dos botoes A-/A+:
+   usa a barra inferior, igual ao celular, em vez de cortar o menu. */
+@media (max-width: 860px) {
+  body { padding-bottom: 64px; }
+  .menu-desktop { display: none; }
+  .barra-inferior { display: grid; }
 }
 
 @media (max-width: 720px) {
@@ -827,4 +916,39 @@ textarea:focus {
   .grade-med { grid-template-columns: 1fr; }
   .card-exemplo[data-tooltip]::after,
   .card-exemplo[data-tooltip]::before { display: none; }
+}
+
+/* Impressão: sem menu, botões e cabeçalho fixo por cima do conteúdo.
+   No Analisador, com um resultado na tela, imprime só o resultado. Na Família, a palavra digitada não sai no papel. */
+@media print {
+  @page { margin: 14mm; }
+  body { background: #ffffff !important; padding-bottom: 0 !important; }
+  .topo { position: static; background: #ffffff; backdrop-filter: none; }
+  .pular-conteudo,
+  .menu-desktop,
+  .controles-topo,
+  .barra-inferior,
+  button,
+  .acoes-linha,
+  .acoes-secundarias,
+  .aviso-ia,
+  #banner-pwa,
+  #input-palavra,
+  section[aria-label="Gerador de palavra-código"] {
+    display: none !important;
+  }
+  .principal:has(#resultado-secao:not([hidden])) > section,
+  .principal:has(#resultado-secao:not([hidden])) .hero {
+    display: none !important;
+  }
+  .hero { background: none !important; box-shadow: none !important; padding: 0 !important; }
+  .hero,
+  .hero * { color: #111111 !important; border-color: #999999 !important; }
+  .card,
+  .sim-card { box-shadow: none !important; border: 1px solid #bbbbbb !important; break-inside: avoid; }
+  .resultado-topo,
+  .barra-fill,
+  .ponto-sinal { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  #canvas-cartao { max-width: 150mm; margin: 0 auto; }
+  .resultado-box { break-inside: auto; }
 }
