@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2B5CFF" />
+  <title>Golpe Zero — Simulador de golpes</title>
+  <script>
+    if (location.protocol !== "file:") {
+      const linkManifest = document.createElement("link");
+      linkManifest.rel = "manifest";
+      linkManifest.href = "manifest.json";
+      document.head.appendChild(linkManifest);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='8' width='46' height='40' rx='12' fill='%232B5CFF'/%3E%3Cpolygon points='14,48 26,48 14,58' fill='%232B5CFF'/%3E%3Cpath d='M19 29l7 7 13-14' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='16' r='10' fill='%231FA35B' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Experimento visual do Simulador (hero e rodapé herdados do style.css) */
+    body.simulador-exp {
+      --bg: #F4F6FB;
+      --card: #FFFFFF;
+      --texto: #141B3C;
+      --texto-suave: #5B6480;
+      --borda: #DDE3F0;
+      --azul: #2B5CFF;
+      --azul-escuro: #1E44D6;
+      --azul-claro: #EAF0FF;
+      --verde: #1FA35B;
+      --verde-claro: #E6F6EC;
+      --vermelho: #E5484D;
+      --vermelho-claro: #FDECEC;
+      font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body.simulador-exp .nav-link.ativo {
+      background: var(--azul-claro);
+      color: var(--azul);
+    }
+
+    body.simulador-exp .principal {
+      padding-top: 20px;
+      padding-bottom: 24px;
+      gap: 16px;
+    }
+
+    .sim-card {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 20px;
+      padding: 22px 24px;
+      box-shadow: 0 10px 28px rgba(20, 27, 60, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sim-topo-progresso {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sim-progresso-esq {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sim-contagem {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--texto);
+    }
+
+    .sim-tracinhos {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sim-traco {
+      width: 28px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--borda);
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .sim-traco.atual {
+      background: var(--azul);
+      transform: scaleY(1.15);
+    }
+
+    .sim-traco.acerto {
+      background: var(--verde);
+    }
+
+    .sim-traco.erro {
+      background: var(--vermelho);
+    }
+
+    .sim-badge-acertos {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--verde-claro);
+      color: #14713F;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .sim-conversa {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .sim-balao {
+      flex: 1;
+      background: #F8FAFF;
+      border: 1px solid var(--borda);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+
+    .sim-remetente {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--texto-suave);
+      margin-bottom: 4px;
+    }
+
+    .sim-mensagem {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.52;
+      color: var(--texto);
+      white-space: pre-wrap;
+    }
+
+    .sim-pergunta {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--texto-suave);
+    }
+
+    .sim-escolhas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .sim-btn-escolha {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .sim-btn-escolha.golpe {
+      background: var(--vermelho-claro);
+      border: 1.5px solid #F5B8BA;
+      color: #B4232A;
+    }
+
+    .sim-btn-escolha.golpe:hover:not(:disabled) {
+      border-color: var(--vermelho);
+      box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.14);
+    }
+
+    .sim-btn-escolha.seguro {
+      background: var(--verde-claro);
+      border: 1.5px solid #A7E0BE;
+      color: #14713F;
+    }
+
+    .sim-btn-escolha.seguro:hover:not(:disabled) {
+      border-color: var(--verde);
+      box-shadow: 0 0 0 3px rgba(31, 163, 91, 0.14);
+    }
+
+    .sim-btn-escolha:disabled {
+      cursor: default;
+      opacity: 0.65;
+    }
+
+    .sim-btn-escolha.selecionada {
+      opacity: 1;
+      box-shadow: 0 0 0 3px rgba(20, 27, 60, 0.12);
+    }
+
+    .sim-feedback {
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--borda);
+      font-size: 0.96rem;
+      line-height: 1.48;
+    }
+
+    .sim-feedback[hidden] {
+      display: none;
+    }
+
+    .sim-feedback.acertou {
+      background: var(--verde-claro);
+      border-color: #A7E0BE;
+      color: #14713F;
+    }
+
+    .sim-feedback.errou {
+      background: var(--vermelho-claro);
+      border-color: #F5B8BA;
+      color: #B4232A;
+    }
+
+    .sim-rodape-acoes {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 44px;
+    }
+
+    .sim-acoes-esq,
+    .sim-acoes-dir {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sim-dica-acao {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--texto-suave);
+    }
+
+    .sim-btn-voltar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--borda);
+      background: #FFFFFF;
+      color: var(--texto);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sim-btn-voltar:hover:not(:disabled) {
+      border-color: var(--azul);
+      color: var(--azul-escuro);
+    }
+
+    .sim-btn-voltar:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .sim-btn-proximo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 22px;
+      border: none;
+      border-radius: 12px;
+      background: var(--azul);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sim-btn-proximo[hidden] {
+      display: none;
+    }
+
+    .sim-btn-proximo:hover {
+      background: var(--azul-escuro);
+    }
+
+    .sim-link-reiniciar {
+      background: none;
+      border: 1px solid transparent;
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: var(--azul-escuro);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .sim-link-reiniciar:hover {
+      color: var(--azul);
+      background: var(--azul-claro);
+    }
+
+    .sim-link-reiniciar.destaque {
+      background: var(--azul-claro);
+      border-color: var(--borda);
+      text-decoration: none;
+    }
+
+    @media (max-width: 720px) {
+      .sim-escolhas {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="simulador-exp">
+  <header class="topo">
+    <div class="topo-interno container">
+      <a href="index.html" class="marca" data-navegar-1s="index.html">
+        <span class="logo-balao" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <rect x="6" y="8" width="46" height="40" rx="12" fill="#2B5CFF" />
+            <polygon points="14,48 26,48 14,58" fill="#2B5CFF" />
+            <path d="M19 29l7 7 13-14" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="50" cy="16" r="9" fill="#1FA35B" stroke="#FFFFFF" stroke-width="2.5" />
+          </svg>
+        </span>
+        <span>Golpe Zero</span>
+      </a>
+
+      <nav class="menu-desktop" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link" data-navegar-1s="index.html">Analisador</a>
+        <a href="simulador.html" class="nav-link ativo" data-navegar-1s="simulador.html">Simulador</a>
+        <a href="familia.html" class="nav-link" data-navegar-1s="familia.html">Família</a>
+        <a href="ja-cai.html" class="nav-link" data-navegar-1s="ja-cai.html">Já caí no golpe</a>
+      </nav>
+
+      <div class="controles-topo" role="group" aria-label="Tamanho da letra">
+        <button type="button" id="btn-fonte-menos" class="btn-letra" title="Diminuir tamanho da letra">A-</button>
+        <button type="button" id="btn-fonte-mais" class="btn-letra" title="Aumentar tamanho da letra">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container principal">
+    <section class="hero">
+      <p class="selo-privacidade">Treino interativo • 5 cenários por rodada</p>
+      <h1>É golpe ou não?</h1>
+      <p class="hero-subtitulo">Leia a mensagem e escolha. Todos os cenários são fictícios.</p>
+    </section>
+
+    <section class="sim-card" id="quiz-box" aria-label="Simulador de mensagens">
+      <div class="sim-topo-progresso">
+        <div class="sim-progresso-esq">
+          <span class="sim-contagem" id="quiz-progresso">Cenário 1 de 5</span>
+          <div class="sim-tracinhos" id="quiz-tracinhos" aria-label="Progresso da rodada">
+            <span class="sim-traco atual" aria-hidden="true"></span>
+            <span class="sim-traco" aria-hidden="true"></span>
+            <span class="sim-traco" aria-hidden="true"></span>
+            <span class="sim-traco" aria-hidden="true"></span>
+            <span class="sim-traco" aria-hidden="true"></span>
+          </div>
+        </div>
+        <span class="sim-badge-acertos" id="quiz-acertos">0 acertos</span>
+      </div>
+
+      <div class="sim-conversa">
+        <div class="sim-balao">
+          <span class="sim-remetente" id="quiz-remetente">Mensagem recebida</span>
+          <p class="sim-mensagem" id="quiz-mensagem">Carregando cenários…</p>
+        </div>
+      </div>
+
+      <p class="sim-pergunta">O que você acha dessa mensagem?</p>
+
+      <div class="sim-escolhas">
+        <button type="button" class="sim-btn-escolha golpe" id="btn-golpe" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="m14.5 9.5-5 5" />
+            <path d="m9.5 9.5 5 5" />
+          </svg>
+          <span>É golpe</span>
+        </button>
+
+        <button type="button" class="sim-btn-escolha seguro" id="btn-seguro" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+          <span>Parece seguro</span>
+        </button>
+      </div>
+
+      <div id="quiz-feedback" class="sim-feedback" hidden></div>
+
+      <div class="sim-rodape-acoes">
+        <div class="sim-acoes-esq">
+          <button type="button" class="sim-btn-voltar" id="btn-voltar" disabled>← Voltar</button>
+          <button type="button" class="sim-link-reiniciar" id="btn-reiniciar">Reiniciar rodada</button>
+          <p class="sim-dica-acao" id="quiz-dica">Responda para liberar o próximo cenário.</p>
+        </div>
+
+        <div class="sim-acoes-dir">
+          <button type="button" class="sim-btn-proximo" id="btn-proximo" hidden>
+            <span>Próximo cenário</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="barra-inferior" aria-label="Navegação no celular">
+    <a href="index.html" class="aba-mobile" data-navegar-1s="index.html"><span>Analisar</span></a>
+    <a href="simulador.html" class="aba-mobile ativo" data-navegar-1s="simulador.html"><span>Simulador</span></a>
+    <a href="familia.html" class="aba-mobile" data-navegar-1s="familia.html"><span>Família</span></a>
+    <a href="ja-cai.html" class="aba-mobile" data-navegar-1s="ja-cai.html"><span>Já caí</span></a>
+  </nav>
+
+  <footer class="rodape">
+    <div class="container">
+      <p><strong>Golpe Zero</strong> • Todos os exemplos são <strong>100% fictícios</strong> e nada do que você envia fica salvo.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const CHAVE_FONTE = "golpe_zero_escala_fonte";
+      const NIVEIS = [1, 1.125, 1.25];
+      const QTD_RODADA = 5;
+      let idxFonte = 1;
+
+      function aplicarFonte(n) {
+        idxFonte = Math.max(0, Math.min(NIVEIS.length - 1, n));
+        document.documentElement.style.fontSize = (NIVEIS[idxFonte] * 100) + "%";
+        try { localStorage.setItem(CHAVE_FONTE, String(idxFonte)); } catch (_e) {}
+      }
+
+      try {
+        const s = localStorage.getItem(CHAVE_FONTE);
+        if (s !== null) aplicarFonte(Number(s));
+      } catch (_e) {}
+
+      const menos = document.getElementById("btn-fonte-menos");
+      const mais = document.getElementById("btn-fonte-mais");
+      if (menos) menos.addEventListener("click", () => aplicarFonte(idxFonte - 1));
+      if (mais) mais.addEventListener("click", () => aplicarFonte(idxFonte + 1));
+
+      const prefereMenosMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelectorAll("a[data-navegar-1s]").forEach((link) => {
+        link.addEventListener("click", (ev) => {
+          const destino = link.getAttribute("data-navegar-1s") || link.getAttribute("href");
+          if (!destino || ev.metaKey || ev.ctrlKey || ev.shiftKey || prefereMenosMovimento) return;
+          ev.preventDefault();
+          document.body.classList.add("trocando-titulo");
+          setTimeout(() => { window.location.href = destino; }, 1000);
+        });
+      });
+
+      const BANCO_25_CENARIOS = [
+        { golpe: true, remetente: "Número desconhecido", texto: "Oi mãe, perdi meu celular e esse é meu novo número. Faz um Pix urgente de R$ 850 pra conta do meu amigo antes das 16h.", explicacao: "Falso parente: troca de número, urgência e Pix para terceiro." },
+        { golpe: false, remetente: "Clínica Saúde Fictícia", texto: "Olá! Aqui é da Clínica Saúde Fictícia. Sua consulta com o Dr. Carlos está confirmada para amanhã, às 14h30. Para remarcar, ligue na recepção.", explicacao: "Mensagem legítima: não pede Pix, senha ou link suspeito." },
+        { golpe: true, remetente: "Alerta SMS", texto: "ALERTA BANCO EXEMPLO: Compra de R$ 2.490 no cartão. Clique agora em http://banco-seguro-alerta-br.xyz/cancelar para evitar bloqueio.", explicacao: "Falsa central: domínio fora do banco oficial e pressão por bloqueio." },
+        { golpe: true, remetente: "Contato desconhecido", texto: "Fiz um Pix errado pra você e o comprovante está agendado. Devolve o valor nessa chave aleatória por favor.", explicacao: "Pix agendado: comprovante agendado não garante dinheiro na conta." },
+        { golpe: false, remetente: "Aviso do aplicativo", texto: "Fatura do mês disponível no aplicativo oficial do seu banco. Você pode conferir o PDF diretamente na aba Cartões.", explicacao: "Padrão seguro: direciona para o app oficial sem links encurtados." },
+        { golpe: true, remetente: "Rastreio • SMS", texto: "Aviso de Entrega: encomenda retida na alfândega. Pague R$ 47,90 hoje em https://bit.ly/taxa-pacote-ficticio.", explicacao: "Taxa falsa de entrega com link encurtado e prazo artificial." },
+        { golpe: true, remetente: "Promoção • WhatsApp", texto: "PARABENS!! Você ganhou R$ 15.000 no Pix! Acesse http://resgate-premio-hoje.top e confirme seu código SMS.", explicacao: "Prêmio falso e coleta de código SMS." },
+        { golpe: false, remetente: "Condomínio Residencial Sul", texto: "Condomínio Residencial Sul: a assembleia ordinária será na quinta-feira, às 19h30, no salão de festas. Pauta enviada no mural.", explicacao: "Comunicado rotineiro sem cobrança avulsa ou link suspeito." },
+        { golpe: true, remetente: "Suporte Técnico", texto: "Suporte Técnico: seu WhatsApp será suspenso em 2 horas. Envie o código de 6 dígitos que acabou de chegar.", explicacao: "Tentativa de clonagem de conta via código 2FA." },
+        { golpe: true, remetente: "Entrega • Fim de ano", texto: "Presente de Natal retido! Pague taxa de R$ 39,90 até 18h em http://entrega-natal-taxa.xyz.", explicacao: "Golpe sazonal de encomenda taxada." },
+        { golpe: false, remetente: "Farmácia Central", texto: "Farmácia Central: seu medicamento reservado está disponível para retirada com documento até o fechamento da loja.", explicacao: "Aviso legítimo sem pedido de pagamento antecipado por link." },
+        { golpe: true, remetente: "Grupo da firma", texto: "Pessoal, o amigo secreto da firma mudou o Pix! Façam a vaquinha de R$ 120 nessa chave aleatória agora.", explicacao: "Troca de chave Pix em grupo para conta de terceiro." },
+        { golpe: true, remetente: "Oferta relâmpago", texto: "QUEIMA DE NATAL: TV 55\" por R$ 499 só nos próximos 15 minutos em http://natal-relampago-oferta.click.", explicacao: "Oferta irreal com contagem regressiva." },
+        { golpe: true, remetente: "Benefício • Link", texto: "Você tem um 13º bônus de R$ 1.850! Confirme dados e SMS em http://bonus-natal-gov.top.", explicacao: "Falso benefício usando domínio enganoso." },
+        { golpe: false, remetente: "Biblioteca Municipal", texto: "Biblioteca Municipal: devolução do livro emprestado prevista para o dia 28. Renovação disponível no site institucional.", explicacao: "Lembrete comum sem urgência financeira." },
+        { golpe: true, remetente: "Campanha • Encaminhada", texto: "Campanha Natal Solidário: ajude famílias hoje com Pix para esta chave de terceiro. Compartilhe nos grupos.", explicacao: "Vaquinha/doação sem verificação oficial." },
+        { golpe: true, remetente: "Aviso de cadastro", texto: "Receita: pendência no CPF. Regularize hoje em http://regulariza-cpf-ficticio.org ou o CPF será bloqueado.", explicacao: "Medo de bloqueio de CPF com link externo." },
+        { golpe: false, remetente: "Operadora", texto: "Operadora: seu plano de internet foi renovado automaticamente conforme contrato. Segunda via no app oficial.", explicacao: "Confirmação padrão sem link de pagamento imediato." },
+        { golpe: true, remetente: "Recrutamento • Mensagem", texto: "Vaga home office pagando R$ 450 por dia para curtir vídeos. Deposite R$ 30 de ativação para liberar o painel.", explicacao: "Golpe de tarefa/emprego que exige taxa inicial." },
+        { golpe: true, remetente: "Cobrança • WhatsApp", texto: "Seu boleto do carro venceu hoje com 80% de desconto. Pague este código copia-e-cola enviado por WhatsApp.", explicacao: "Boleto falso com desconto agressivo fora do canal oficial." },
+        { golpe: false, remetente: "Escola", texto: "Escola: reunião de pais confirmada para sábado às 9h. Em caso de dúvida, fale com a secretaria pelo telefone fixo.", explicacao: "Comunicação escolar simples e verificável." },
+        { golpe: true, remetente: "Leilão • Link", texto: "Leilão judicial: veículo avaliado em R$ 90 mil por R$ 19 mil. Garanta o lance via Pix para pessoa física.", explicacao: "Falso leilão com pagamento direto a CPF." },
+        { golpe: true, remetente: "Anexo • E-mail/SMS", texto: "Cartório: há intimação pendente no seu nome. Abra o anexo .zip para evitar multa.", explicacao: "Arquivo executável/compactado disfarçado de intimação." },
+        { golpe: false, remetente: "Notificação interna", texto: "Banco: sua transferência entre contas próprias foi concluída com sucesso. Nenhuma ação adicional é necessária.", explicacao: "Notificação informativa sem pedido de clique ou senha." },
+        { golpe: true, remetente: "Contato • Oferta", texto: "Amigo, comprei passagem com milhas promocionais e sobrou vaga. Faz o Pix agora que eu emito o bilhete.", explicacao: "Golpe de viagem/milhas com urgência de pagamento." }
+      ];
+
+      function embaralhar(lista) {
+        const copia = lista.slice();
+        for (let i = copia.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copia[i];
+          copia[i] = copia[j];
+          copia[j] = tmp;
+        }
+        return copia;
+      }
+
+      function sortearCincoCenarios(pool) {
+        const base = Array.isArray(pool) && pool.length >= QTD_RODADA ? pool : BANCO_25_CENARIOS;
+        const selecionados = embaralhar(base).slice(0, QTD_RODADA);
+        const temGolpe = selecionados.some((c) => c.golpe);
+        const temSeguro = selecionados.some((c) => !c.golpe);
+        if (temGolpe && temSeguro) return selecionados.slice(0, QTD_RODADA);
+
+        const golpes = base.filter((c) => c.golpe);
+        const seguros = base.filter((c) => !c.golpe);
+        if (golpes.length > 0 && seguros.length > 0) {
+          selecionados[0] = embaralhar(golpes)[0];
+          selecionados[1] = embaralhar(seguros)[0];
+        }
+        return embaralhar(selecionados).slice(0, QTD_RODADA);
+      }
+
+      const elProg = document.getElementById("quiz-progresso");
+      const elTracinhos = document.getElementById("quiz-tracinhos");
+      const elAcertos = document.getElementById("quiz-acertos");
+      const elRemetente = document.getElementById("quiz-remetente");
+      const elMsg = document.getElementById("quiz-mensagem");
+      const elBtnGolpe = document.getElementById("btn-golpe");
+      const elBtnSeguro = document.getElementById("btn-seguro");
+      const elFeedback = document.getElementById("quiz-feedback");
+      const elDica = document.getElementById("quiz-dica");
+      const elBtnVoltar = document.getElementById("btn-voltar");
+      const elBtnProx = document.getElementById("btn-proximo");
+      const elBtnRein = document.getElementById("btn-reiniciar");
+
+      const poolCenarios = BANCO_25_CENARIOS.slice();
+      let cenarios = sortearCincoCenarios(poolCenarios);
+      let respostasRodada = new Array(QTD_RODADA).fill(null);
+      let atual = 0;
+
+      function calcularAcertos() {
+        return respostasRodada.reduce((acc, r, idx) => {
+          if (r === null) return acc;
+          return acc + (r === cenarios[idx].golpe ? 1 : 0);
+        }, 0);
+      }
+
+      function renderTracinhos() {
+        if (!elTracinhos) return;
+        const tracos = Array.from(elTracinhos.querySelectorAll(".sim-traco"));
+        tracos.forEach((traco, idx) => {
+          traco.className = "sim-traco";
+          const resp = respostasRodada[idx];
+          if (resp !== null) {
+            traco.classList.add(resp === cenarios[idx].golpe ? "acerto" : "erro");
+          } else if (idx === atual) {
+            traco.classList.add("atual");
+          }
+        });
+      }
+
+      function renderCenario() {
+        const total = QTD_RODADA;
+        const item = cenarios[atual];
+        const respostaAtual = respostasRodada[atual];
+        const jaRespondido = respostaAtual !== null;
+        const acertos = calcularAcertos();
+        const todasRespondidas = respostasRodada.every((r) => r !== null);
+
+        elProg.textContent = `Cenário ${atual + 1} de ${total}`;
+        elAcertos.textContent = `${acertos} ${acertos === 1 ? "acerto" : "acertos"}`;
+        if (elRemetente) elRemetente.textContent = item.remetente || "Mensagem recebida";
+        elMsg.textContent = item.texto;
+
+        elBtnGolpe.disabled = jaRespondido;
+        elBtnSeguro.disabled = jaRespondido;
+        elBtnGolpe.className = "sim-btn-escolha golpe" + (respostaAtual === true ? " selecionada" : "");
+        elBtnSeguro.className = "sim-btn-escolha seguro" + (respostaAtual === false ? " selecionada" : "");
+        elBtnGolpe.setAttribute("aria-pressed", String(respostaAtual === true));
+        elBtnSeguro.setAttribute("aria-pressed", String(respostaAtual === false));
+
+        if (jaRespondido) {
+          const acertou = respostaAtual === item.golpe;
+          elFeedback.hidden = false;
+          elFeedback.className = "sim-feedback " + (acertou ? "acertou" : "errou");
+          elFeedback.innerHTML =
+            `<strong>${acertou ? "Acertou!" : "Quase!"}</strong> ` +
+            `Essa mensagem <strong>${item.golpe ? "é golpe" : "parece segura"}</strong>. ${item.explicacao}`;
+        } else {
+          elFeedback.hidden = true;
+          elFeedback.className = "sim-feedback";
+          elFeedback.textContent = "";
+        }
+
+        elBtnVoltar.disabled = atual === 0;
+
+        const ehUltimo = atual >= total - 1;
+        const mostrarProximo = jaRespondido && !ehUltimo;
+        elBtnProx.hidden = !mostrarProximo;
+        elBtnProx.disabled = !mostrarProximo;
+
+        if (todasRespondidas && ehUltimo) {
+          elDica.textContent = `Rodada concluída: ${acertos} de ${total} acertos.`;
+          elBtnRein.classList.add("destaque");
+        } else if (!jaRespondido) {
+          elDica.textContent = "Responda para liberar o próximo cenário.";
+          elBtnRein.classList.remove("destaque");
+        } else {
+          elDica.textContent = "";
+          elBtnRein.classList.remove("destaque");
+        }
+
+        renderTracinhos();
+      }
+
+      function responder(escolhaGolpe) {
+        if (respostasRodada[atual] !== null) return;
+        respostasRodada[atual] = escolhaGolpe;
+        renderCenario();
+        if (atual < QTD_RODADA - 1 && !elBtnProx.hidden) {
+          elBtnProx.focus();
+        }
+      }
+
+      function iniciarNovaRodada() {
+        cenarios = sortearCincoCenarios(poolCenarios);
+        respostasRodada = new Array(QTD_RODADA).fill(null);
+        atual = 0;
+        renderCenario();
+      }
+
+      elBtnGolpe.addEventListener("click", () => responder(true));
+      elBtnSeguro.addEventListener("click", () => responder(false));
+
+      document.addEventListener("keydown", (ev) => {
+        if (ev.target && ["INPUT", "TEXTAREA"].includes(ev.target.tagName)) return;
+        const jaRespondido = respostasRodada[atual] !== null;
+        if (!jaRespondido && ev.key === "1") responder(true);
+        if (!jaRespondido && ev.key === "2") responder(false);
+        if (jaRespondido && (ev.key === "Enter" || ev.key === " ") && !elBtnProx.hidden && !elBtnProx.disabled) {
+          ev.preventDefault();
+          elBtnProx.click();
+        }
+      });
+
+      elBtnVoltar.addEventListener("click", () => {
+        if (atual <= 0) return;
+        atual -= 1;
+        renderCenario();
+      });
+
+      elBtnProx.addEventListener("click", () => {
+        if (atual >= QTD_RODADA - 1 || respostasRodada[atual] === null) return;
+        atual += 1;
+        renderCenario();
+      });
+
+      elBtnRein.addEventListener("click", iniciarNovaRodada);
+
+      if (window.location.protocol !== "file:") {
+        fetch("data/exemplos.json")
+          .then((r) => (r.ok ? r.json() : null))
+          .then((lista) => {
+            if (Array.isArray(lista) && lista.length > 0) {
+              lista.forEach((ex) => {
+                poolCenarios.push({
+                  remetente: ex.tipo || "Exemplo",
+                  golpe: !/leg[íi]tima|segura|consulta/i.test(String(ex.tipo || "")),
+                  texto: ex.texto,
+                  explicacao: `Categoria: ${ex.tipo || "Exemplo educativo"}.`
+                });
+              });
+              cenarios = sortearCincoCenarios(poolCenarios);
+            }
+          })
+          .catch(() => {})
+          .finally(renderCenario);
+      } else {
+        renderCenario();
+      }
+    })();
+  </script>
+</body>
+</html>

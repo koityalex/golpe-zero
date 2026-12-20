@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2B5CFF" />
+  <title>Golpe Zero — descubra se uma mensagem é golpe</title>
+  <meta
+    name="description"
+    content="Cole uma mensagem, envie um print ou analise um link e veja na hora se há sinais de golpe. Grátis e nada fica salvo."
+  />
+  <script>
+    if (location.protocol !== "file:") {
+      const linkManifest = document.createElement("link");
+      linkManifest.rel = "manifest";
+      linkManifest.href = "manifest.json";
+      document.head.appendChild(linkManifest);
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='8' width='46' height='40' rx='12' fill='%232B5CFF'/%3E%3Cpolygon points='14,48 26,48 14,58' fill='%232B5CFF'/%3E%3Cpath d='M19 29l7 7 13-14' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='16' r='10' fill='%231FA35B' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-interno container">
+      <a href="index.html" class="marca" data-navegar-1s="index.html">
+        <span class="logo-balao" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <rect x="6" y="8" width="46" height="40" rx="12" fill="#2B5CFF" />
+            <polygon points="14,48 26,48 14,58" fill="#2B5CFF" />
+            <path d="M19 29l7 7 13-14" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="50" cy="16" r="9" fill="#1FA35B" stroke="#FFFFFF" stroke-width="2.5" />
+          </svg>
+        </span>
+        <span>Golpe Zero</span>
+      </a>
+
+      <nav class="menu-desktop" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link ativo" data-navegar-1s="index.html">Analisador</a>
+        <a href="simulador.html" class="nav-link" data-navegar-1s="simulador.html">Simulador</a>
+        <a href="familia.html" class="nav-link" data-navegar-1s="familia.html">Família</a>
+        <a href="ja-cai.html" class="nav-link" data-navegar-1s="ja-cai.html">Já caí no golpe</a>
+      </nav>
+
+      <div class="controles-topo" role="group" aria-label="Tamanho da letra">
+        <button type="button" id="btn-fonte-menos" class="btn-letra" title="Diminuir tamanho da letra">A-</button>
+        <button type="button" id="btn-fonte-mais" class="btn-letra" title="Aumentar tamanho da letra">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container principal">
+    <section id="banner-pwa" class="card card-entrada" hidden>
+      <div class="acoes-linha" style="margin-top: 0;">
+        <div>
+          <strong>Instale o app para analisar direto do WhatsApp</strong>
+          <p id="texto-banner-pwa" class="secao-subtitulo">No Android (Chrome), instale para usar o Compartilhar direto no Golpe Zero.</p>
+        </div>
+        <button type="button" id="btn-instalar-pwa" class="btn-principal" style="height: 42px; padding: 0 18px; font-size: 0.95rem;">
+          Instalar app
+        </button>
+      </div>
+    </section>
+
+    <section class="hero">
+      <p class="selo-privacidade">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        <span>Grátis • Nada do que você enviar fica salvo</span>
+      </p>
+      <h1>Recebeu uma mensagem estranha?</h1>
+      <p class="hero-subtitulo">Cole aqui a mensagem, envie um print ou a chave Pix e veja na hora se há sinais de golpe.</p>
+    </section>
+
+    <section class="card card-entrada" aria-label="Formulário de análise">
+      <div class="caixa-entrada-wrap">
+        <textarea
+          id="texto-entrada"
+          rows="5"
+          aria-label="Mensagem suspeita, link ou chave Pix"
+          placeholder="Ex.: Oi mãe, troquei de número e preciso fazer um Pix urgente hoje…"
+        ></textarea>
+      </div>
+
+      <input type="file" id="input-print" accept="image/*" hidden />
+
+      <div id="ocr-status-wrap" style="margin-top: 10px;" hidden aria-live="polite">
+        <p id="ocr-status-texto" class="secao-subtitulo" style="margin-bottom: 6px;">Lendo print…</p>
+        <div class="barra-trilha" aria-hidden="true">
+          <div id="ocr-barra" class="barra-fill neutro" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <p id="aviso-erro" role="alert" class="aviso-erro" hidden></p>
+      <p id="status-analise" class="secao-subtitulo" aria-live="polite" hidden></p>
+
+      <div class="acoes-linha">
+        <button type="button" id="btn-analisar" class="btn-principal">
+          <span id="conteudo-btn-analisar" style="display: inline-flex; align-items: center; gap: 8px;">
+            <span>Analisar agora</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </span>
+        </button>
+
+        <div class="acoes-secundarias">
+          <button type="button" id="btn-enviar-print" class="link-discreto">Enviar print</button>
+          <button type="button" id="btn-sortear" class="link-discreto">Sortear exemplo</button>
+          <button type="button" id="btn-limpar" class="link-discreto neutro">Limpar</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="area-resultado" aria-live="polite">
+      <section id="resultado-secao" class="card resultado-box" hidden>
+        <div id="resultado-topo" class="resultado-topo seguro">
+          <div id="escudo-destaque" class="escudo-destaque" aria-hidden="true">
+            <svg id="icone-resultado" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <h2 id="titulo-resultado">Parece seguro</h2>
+            <p id="subtitulo-resultado">
+              Não encontramos sinais comuns de golpe. Na dúvida, confirme com a pessoa por um contato que você já tinha.
+            </p>
+          </div>
+        </div>
+
+        <div class="resultado-corpo">
+          <div>
+            <div class="barra-topo">
+              <span>Nível de risco (<strong id="nota-risco">0</strong>/100)</span>
+              <span id="qtd-sinais">0 sinais</span>
+            </div>
+            <div class="barra-trilha" aria-hidden="true">
+              <div id="barra-risco" class="barra-fill seguro" style="width: 6%;"></div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="rotulo-caps">Sua mensagem</h3>
+            <p id="mensagem-marcada" class="mensagem-marcada"></p>
+          </div>
+
+          <div id="bloco-sinais">
+            <h3 class="rotulo-caps">O que chamou atenção</h3>
+            <ul id="lista-sinais" class="lista-sinais"></ul>
+          </div>
+
+          <div class="acoes-resultado">
+            <a id="link-ja-cai" href="ja-cai.html" data-navegar-1s="ja-cai.html" class="link-emergencia" hidden>
+              <span>Já caí no golpe. O que fazer agora?</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+
+            <div class="acoes-secundarias">
+              <button type="button" id="btn-ouvir-resultado" class="link-discreto" aria-pressed="false">Ouvir resultado</button>
+              <button type="button" id="btn-copiar-resumo" class="link-discreto neutro">Copiar resumo</button>
+              <button type="button" id="btn-whatsapp" class="btn-zap"><span>Compartilhar no WhatsApp</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="modo-natal" class="card card-entrada" aria-labelledby="titulo-natal" hidden>
+      <p class="selo-privacidade">Modo Natal • Ativo de 01/12 a 06/01</p>
+      <h2 id="titulo-natal" class="secao-titulo" style="margin-top: 8px;">Golpes de fim de ano</h2>
+      <p class="secao-subtitulo">Exemplos fictícios comuns em dezembro e início de janeiro. Clique em Testar exemplo para analisar.</p>
+
+      <ul class="grade-exemplos">
+        <li>
+          <div class="card card-entrada" style="padding: 14px;">
+            <strong>Falsa entrega / encomenda taxada</strong>
+            <p class="secao-subtitulo">Cobrança de taxa alfandegária para liberar presente.</p>
+            <button type="button" class="link-discreto" data-testar-natal="21">Testar exemplo</button>
+          </div>
+        </li>
+        <li>
+          <div class="card card-entrada" style="padding: 14px;">
+            <strong>Falso amigo secreto / vaquinha</strong>
+            <p class="secao-subtitulo">Troca de Pix para conta de terceiro no grupo.</p>
+            <button type="button" class="link-discreto" data-testar-natal="22">Testar exemplo</button>
+          </div>
+        </li>
+        <li>
+          <div class="card card-entrada" style="padding: 14px;">
+            <strong>Promoção relâmpago falsa</strong>
+            <p class="secao-subtitulo">Desconto absurdo com contagem regressiva.</p>
+            <button type="button" class="link-discreto" data-testar-natal="23">Testar exemplo</button>
+          </div>
+        </li>
+        <li>
+          <div class="card card-entrada" style="padding: 14px;">
+            <strong>Falso 13º / bônus</strong>
+            <p class="secao-subtitulo">Link pedindo dados e código SMS para sacar.</p>
+            <button type="button" class="link-discreto" data-testar-natal="24">Testar exemplo</button>
+          </div>
+        </li>
+        <li class="span-full">
+          <div class="card card-entrada" style="padding: 14px;">
+            <strong>Falsa doação de Natal</strong>
+            <p class="secao-subtitulo">Campanha solidária pedindo Pix para chave avulsa.</p>
+            <button type="button" class="link-discreto" data-testar-natal="25">Testar exemplo</button>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card card-entrada" aria-label="Checklist rápido antes de fazer o Pix">
+      <h2 class="secao-titulo">Antes de fazer o Pix, confira 3 pontos</h2>
+      <p class="secao-subtitulo">Um respiro de 30 segundos evita a maioria das transferências induzidas por golpe.</p>
+      <ul class="lista-sinais">
+        <li>
+          <span class="numero-azul" aria-hidden="true">1</span>
+          <span>
+            <span class="sinal-titulo">Confirme por um canal antigo</span>
+            <span class="sinal-desc">Ligue para o número que já estava salvo ou abra o app oficial do banco.</span>
+          </span>
+        </li>
+        <li>
+          <span class="numero-azul" aria-hidden="true">2</span>
+          <span>
+            <span class="sinal-titulo">Confira o nome e a chave</span>
+            <span class="sinal-desc">Desconfie de chave aleatória, conta de terceiros ou comprovante agendado.</span>
+          </span>
+        </li>
+        <li>
+          <span class="numero-azul" aria-hidden="true">3</span>
+          <span>
+            <span class="sinal-titulo">Ignore prazos artificiais</span>
+            <span class="sinal-desc">Urgência para cancelar compra, liberar encomenda ou evitar bloqueio é tática padrão.</span>
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="titulo-exemplos">
+      <h2 id="titulo-exemplos" class="secao-titulo">Ou teste com um exemplo</h2>
+      <p class="secao-subtitulo">Exemplos fictícios dos golpes mais comuns. Passe o mouse para prévia e toque em um cartão para analisar.</p>
+
+      <ul class="grade-exemplos">
+        <li>
+          <button
+            type="button"
+            class="card-exemplo"
+            data-exemplo-id="1"
+            aria-expanded="false"
+            data-tooltip="Troca de número + urgência + Pix para conta de terceiros. Clique para analisar."
+          >
+            <span class="icone-exemplo" aria-hidden="true">1</span>
+            <span>
+              <span class="exemplo-titulo">Falso parente</span>
+              <span class="exemplo-resumo">Oi mãe, perdi meu celular e esse é meu novo número. Salva aí! Preciso pagar um boleto urgente hoje antes das 16h e meu aplicativo travou, consegue fazer um Pix de R$ 850 pra conta do meu amigo? Amanhã te devolvo.</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="card-exemplo"
+            data-exemplo-id="2"
+            aria-expanded="false"
+            data-tooltip="Alerta falso de compra + domínio .xyz fora do banco. Clique para analisar."
+          >
+            <span class="icone-exemplo" aria-hidden="true">2</span>
+            <span>
+              <span class="exemplo-titulo">Falsa central</span>
+              <span class="exemplo-resumo">ALERTA BANCO EXEMPLO: Compra suspeita de R$ 2.490,00 detectada agora no seu cartão. Caso não reconheça, clique imediatamente para cancelar e evitar bloqueio da conta: http://banco-seguro-alerta-br.xyz/cancelar</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="card-exemplo"
+            data-exemplo-id="6"
+            aria-expanded="false"
+            data-tooltip="Comprovante agendado não garante devolução + apelo emocional. Clique para analisar."
+          >
+            <span class="icone-exemplo" aria-hidden="true">3</span>
+            <span>
+              <span class="exemplo-titulo">Pix agendado</span>
+              <span class="exemplo-resumo">Boa tarde! Fiz um Pix errado para sua conta por engano e o comprovante está agendado aqui. Você pode devolver o valor para essa outra chave aleatória urgente? Meu filho está no hospital, por favor me ajuda.</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="card-exemplo"
+            data-exemplo-id="5"
+            aria-expanded="false"
+            data-tooltip="Prêmio impossível + link suspeito + pedido de código SMS. Clique para analisar."
+          >
+            <span class="icone-exemplo" aria-hidden="true">4</span>
+            <span>
+              <span class="exemplo-titulo">Prêmio falso</span>
+              <span class="exemplo-resumo">PARABENS!! Você foi sorteado no aniversário da Rede Fictícia e ganhou um prêmio de R$ 15.000 no Pix! Para resgatar o valor agora, acesse http://resgate-premio-hoje.top e confirme seu código SMS.</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button
+            type="button"
+            class="card-exemplo"
+            data-exemplo-id="3"
+            aria-expanded="false"
+            data-tooltip="Taxa de liberação + link encurtado + prazo artificial. Clique para analisar."
+          >
+            <span class="icone-exemplo" aria-hidden="true">5</span>
+            <span>
+              <span class="exemplo-titulo">Taxa de entrega</span>
+              <span class="exemplo-resumo">Aviso de Entrega: sua encomenda está retida na alfândega. Pague a taxa de liberação de R$ 47,90 hoje para não perder o pacote. Último aviso! Gere a 2ª via em https://bit.ly/taxa-pacote-ficticio</span>
+            </span>
+          </button>
+        </li>
+        <li class="span-full">
+          <button
+            type="button"
+            class="card-exemplo destaque-seguro span-full"
+            data-exemplo-id="11"
+            aria-expanded="false"
+            data-tooltip="Sem pedido de Pix, senha ou link estranho; orienta contato oficial. Clique para testar."
+          >
+            <span class="icone-exemplo" aria-hidden="true">✓</span>
+            <span>
+              <span class="exemplo-titulo">Mensagem segura</span>
+              <span class="exemplo-resumo">Olá! Aqui é da Clínica Saúde Fictícia. Lembrando que sua consulta com o Dr. Carlos está confirmada para amanhã, às 14h30. Caso precise remarcar, responda esta mensagem ou ligue na recepção.</span>
+            </span>
+          </button>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <nav class="barra-inferior" aria-label="Navegação no celular">
+    <a href="index.html" class="aba-mobile ativo" data-navegar-1s="index.html"><span>Analisar</span></a>
+    <a href="simulador.html" class="aba-mobile" data-navegar-1s="simulador.html"><span>Simulador</span></a>
+    <a href="familia.html" class="aba-mobile" data-navegar-1s="familia.html"><span>Família</span></a>
+    <a href="ja-cai.html" class="aba-mobile" data-navegar-1s="ja-cai.html"><span>Já caí</span></a>
+  </nav>
+
+  <footer class="rodape">
+    <div class="container">
+      <p><strong>Golpe Zero</strong> • Todos os exemplos são <strong>100% fictícios</strong> e nada do que você envia fica salvo.</p>
+    </div>
+  </footer>
+
+  <script src="js/links.js"></script>
+  <script src="js/regras.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ocr.js"></script>
+</body>
+</html>

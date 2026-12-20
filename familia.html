@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2B5CFF" />
+  <title>Golpe Zero — Palavra-código da família</title>
+  <script>
+    if (location.protocol !== "file:") {
+      const linkManifest = document.createElement("link");
+      linkManifest.rel = "manifest";
+      linkManifest.href = "manifest.json";
+      document.head.appendChild(linkManifest);
+    }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='8' width='46' height='40' rx='12' fill='%232B5CFF'/%3E%3Cpolygon points='14,48 26,48 14,58' fill='%232B5CFF'/%3E%3Cpath d='M19 29l7 7 13-14' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='16' r='10' fill='%231FA35B' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-interno container">
+      <a href="index.html" class="marca" data-navegar-1s="index.html">
+        <span class="logo-balao" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <rect x="6" y="8" width="46" height="40" rx="12" fill="#2B5CFF" />
+            <polygon points="14,48 26,48 14,58" fill="#2B5CFF" />
+            <path d="M19 29l7 7 13-14" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="50" cy="16" r="9" fill="#1FA35B" stroke="#FFFFFF" stroke-width="2.5" />
+          </svg>
+        </span>
+        <span>Golpe Zero</span>
+      </a>
+
+      <nav class="menu-desktop" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link" data-navegar-1s="index.html">Analisador</a>
+        <a href="simulador.html" class="nav-link" data-navegar-1s="simulador.html">Simulador</a>
+        <a href="familia.html" class="nav-link ativo" data-navegar-1s="familia.html">Família</a>
+        <a href="ja-cai.html" class="nav-link" data-navegar-1s="ja-cai.html">Já caí no golpe</a>
+      </nav>
+
+      <div class="controles-topo" role="group" aria-label="Tamanho da letra">
+        <button type="button" id="btn-fonte-menos" class="btn-letra" title="Diminuir tamanho da letra">A-</button>
+        <button type="button" id="btn-fonte-mais" class="btn-letra" title="Aumentar tamanho da letra">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container principal">
+    <section class="hero">
+      <p class="selo-privacidade">Prevenção • Golpe do falso parente e voz clonada</p>
+      <h1>Palavra-código da família</h1>
+      <p class="hero-subtitulo">
+        Combine uma palavra secreta fora do celular. O cartão compartilhado vai <strong>em branco</strong> para você preencher à mão.
+      </p>
+    </section>
+
+    <section class="card card-entrada" aria-label="Gerador de palavra-código">
+      <label for="input-palavra" class="rotulo-caps">Sugestão de palavra (opcional, não sai impressa no cartão)</label>
+      <input
+        type="text"
+        id="input-palavra"
+        placeholder="Ex.: Cafune-42"
+        style="width: 100%; margin-top: 8px; padding: 12px 14px; border: 1px solid #d7dfec; border-radius: 12px; font-size: 1rem;"
+      />
+
+      <div class="acoes-linha" style="margin-top: 14px;">
+        <button type="button" id="btn-sortear-palavra" class="btn-principal">Sortear palavra-código</button>
+      </div>
+
+      <p id="status-familia" class="secao-subtitulo" aria-live="polite" style="margin-top: 10px;"></p>
+    </section>
+
+    <section class="card card-entrada" aria-label="Prévia do cartão da família">
+      <h2 class="secao-titulo">Prévia do cartão (sem a palavra impressa)</h2>
+      <p class="secao-subtitulo">Compartilhe este cartão no grupo da família e anote a palavra em um papel guardado em casa.</p>
+
+      <div style="margin-top: 14px; overflow: hidden; border-radius: 14px; border: 1px solid #d7dfec;">
+        <canvas id="canvas-cartao" width="1080" height="720" style="width: 100%; height: auto; display: block;"></canvas>
+      </div>
+
+      <div class="acoes-linha" style="margin-top: 16px;">
+        <button type="button" id="btn-baixar-cartao" class="link-discreto">Baixar cartão PNG</button>
+        <button type="button" id="btn-compartilhar-familia" class="btn-zap">
+          <span>Compartilhar no grupo da família</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="barra-inferior" aria-label="Navegação no celular">
+    <a href="index.html" class="aba-mobile" data-navegar-1s="index.html"><span>Analisar</span></a>
+    <a href="simulador.html" class="aba-mobile" data-navegar-1s="simulador.html"><span>Simulador</span></a>
+    <a href="familia.html" class="aba-mobile ativo" data-navegar-1s="familia.html"><span>Família</span></a>
+    <a href="ja-cai.html" class="aba-mobile" data-navegar-1s="ja-cai.html"><span>Já caí</span></a>
+  </nav>
+
+  <footer class="rodape">
+    <div class="container">
+      <p><strong>Golpe Zero</strong> • Nada é salvo. A palavra-código nunca é incluída na imagem compartilhada.</p>
+    </div>
+  </footer>
+
+  <script src="js/familia.js"></script>
+</body>
+</html>

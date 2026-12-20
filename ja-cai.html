@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2B5CFF" />
+  <title>Golpe Zero — Já caí no golpe</title>
+  <script>
+    if (location.protocol !== "file:") {
+      const linkManifest = document.createElement("link");
+      linkManifest.rel = "manifest";
+      linkManifest.href = "manifest.json";
+      document.head.appendChild(linkManifest);
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .gerador-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .campo-grupo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .campo-grupo label {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--texto);
+    }
+
+    .campo-grupo select,
+    .campo-grupo input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--borda);
+      border-radius: 12px;
+      background: var(--superficie-suave);
+      color: var(--texto);
+      font-family: inherit;
+      font-size: 0.96rem;
+    }
+
+    .campo-grupo select:focus,
+    .campo-grupo input:focus {
+      outline: none;
+      border-color: var(--azul);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(43, 92, 255, 0.14);
+    }
+
+    .area-texto-gerado {
+      margin-top: 18px;
+    }
+
+    .area-texto-gerado textarea {
+      min-height: 210px;
+    }
+
+    .acoes-abaixo-texto {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .status-copia {
+      margin-right: auto;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--texto-suave);
+    }
+
+    @media (max-width: 720px) {
+      .gerador-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .acoes-abaixo-texto {
+        justify-content: stretch;
+      }
+
+      .acoes-abaixo-texto .link-discreto,
+      .acoes-abaixo-texto .btn-zap {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-interno container">
+      <a href="index.html" class="marca" data-navegar-1s="index.html">
+        <span class="logo-balao" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+            <rect x="6" y="8" width="46" height="40" rx="12" fill="#2B5CFF" />
+            <polygon points="14,48 26,48 14,58" fill="#2B5CFF" />
+            <path d="M19 29l7 7 13-14" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="50" cy="16" r="9" fill="#1FA35B" stroke="#FFFFFF" stroke-width="2.5" />
+          </svg>
+        </span>
+        <span>Golpe Zero</span>
+      </a>
+
+      <nav class="menu-desktop" aria-label="Navegação principal">
+        <a href="index.html" class="nav-link" data-navegar-1s="index.html">Analisador</a>
+        <a href="simulador.html" class="nav-link" data-navegar-1s="simulador.html">Simulador</a>
+        <a href="familia.html" class="nav-link" data-navegar-1s="familia.html">Família</a>
+        <a href="ja-cai.html" class="nav-link ativo" data-navegar-1s="ja-cai.html">Já caí no golpe</a>
+      </nav>
+
+      <div class="controles-topo" role="group" aria-label="Tamanho da letra">
+        <button type="button" id="btn-fonte-menos" class="btn-letra" title="Diminuir tamanho da letra">A-</button>
+        <button type="button" id="btn-fonte-mais" class="btn-letra" title="Aumentar tamanho da letra">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container principal">
+    <section class="card card-entrada">
+      <h1 class="secao-titulo">Gerador rápido: MED do Pix e roteiro de B.O.</h1>
+      <p class="secao-subtitulo">Preencha só o que precisar para montar o texto na tela. Nada é salvo no servidor nem no navegador.</p>
+
+      <div class="gerador-grid">
+        <div class="campo-grupo">
+          <label for="tipo-golpe">Tipo de golpe</label>
+          <select id="tipo-golpe">
+            <option value="Falsa central de banco">Falsa central de banco</option>
+            <option value="Falso parente (troca de número)">Falso parente (troca de número)</option>
+            <option value="Encomenda / taxa falsa">Encomenda / taxa falsa</option>
+            <option value="Boleto falso">Boleto falso</option>
+            <option value="Clonagem de conta / código">Clonagem de conta / código</option>
+            <option value="Outro golpe digital">Outro golpe digital</option>
+          </select>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="meio-golpe">Meio</label>
+          <select id="meio-golpe">
+            <option value="Pix">Pix</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="SMS">SMS</option>
+            <option value="Ligação telefônica">Ligação telefônica</option>
+            <option value="Site / link">Site / link</option>
+          </select>
+        </div>
+
+        <div class="campo-grupo">
+          <label for="valor-golpe">Valor aproximado</label>
+          <input id="valor-golpe" type="text" placeholder="Ex.: R$ 850,00" />
+        </div>
+
+        <div class="campo-grupo">
+          <label for="data-golpe">Data e hora</label>
+          <input id="data-golpe" type="text" placeholder="Ex.: 19/12 às 18h00" />
+        </div>
+      </div>
+
+      <div class="area-texto-gerado">
+        <textarea id="texto-gerado" aria-label="Texto gerado para MED e B.O."></textarea>
+      </div>
+
+      <div class="acoes-abaixo-texto">
+        <span id="status-copia" class="status-copia" aria-live="polite">Atualiza automaticamente ao alterar os campos.</span>
+        <button type="button" id="btn-copiar-texto" class="link-discreto">Copiar</button>
+        <a id="btn-compartilhar-texto" class="btn-zap" target="_blank" rel="noopener noreferrer">Compartilhar</a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="barra-inferior" aria-label="Navegação no celular">
+    <a href="index.html" class="aba-mobile" data-navegar-1s="index.html"><span>Analisar</span></a>
+    <a href="simulador.html" class="aba-mobile" data-navegar-1s="simulador.html"><span>Simulador</span></a>
+    <a href="familia.html" class="aba-mobile" data-navegar-1s="familia.html"><span>Família</span></a>
+    <a href="ja-cai.html" class="aba-mobile ativo" data-navegar-1s="ja-cai.html"><span>Já caí</span></a>
+  </nav>
+
+  <footer class="rodape">
+    <div class="container">
+      <p><strong>Golpe Zero</strong> • Todos os exemplos são <strong>100% fictícios</strong> e nada do que você envia fica salvo.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const CHAVE_FONTE = "golpe_zero_escala_fonte";
+      const NIVEIS = [1, 1.125, 1.25];
+      let idxFonte = 1;
+
+      function aplicarFonte(n) {
+        idxFonte = Math.max(0, Math.min(NIVEIS.length - 1, n));
+        document.documentElement.style.fontSize = (NIVEIS[idxFonte] * 100) + "%";
+        try { localStorage.setItem(CHAVE_FONTE, String(idxFonte)); } catch (_e) {}
+      }
+
+      try {
+        const s = localStorage.getItem(CHAVE_FONTE);
+        if (s !== null) aplicarFonte(Number(s));
+      } catch (_e) {}
+
+      const menos = document.getElementById("btn-fonte-menos");
+      const mais = document.getElementById("btn-fonte-mais");
+      if (menos) menos.addEventListener("click", () => aplicarFonte(idxFonte - 1));
+      if (mais) mais.addEventListener("click", () => aplicarFonte(idxFonte + 1));
+
+      const prefereMenosMovimento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.querySelectorAll("a[data-navegar-1s]").forEach((link) => {
+        link.addEventListener("click", (ev) => {
+          const destino = link.getAttribute("data-navegar-1s") || link.getAttribute("href");
+          if (!destino || ev.metaKey || ev.ctrlKey || ev.shiftKey || prefereMenosMovimento) return;
+          ev.preventDefault();
+          document.body.classList.add("trocando-titulo");
+          setTimeout(() => { window.location.href = destino; }, 1000);
+        });
+      });
+
+      const elTipo = document.getElementById("tipo-golpe");
+      const elMeio = document.getElementById("meio-golpe");
+      const elValor = document.getElementById("valor-golpe");
+      const elData = document.getElementById("data-golpe");
+      const elTextarea = document.getElementById("texto-gerado");
+      const elStatus = document.getElementById("status-copia");
+      const elBtnCopiar = document.getElementById("btn-copiar-texto");
+      const elBtnCompartilhar = document.getElementById("btn-compartilhar-texto");
+
+      function montarTexto() {
+        const tipo = elTipo.value;
+        const meio = elMeio.value;
+        const valor = elValor.value.trim() || "valor não informado";
+        const data = elData.value.trim() || "data e hora não informadas";
+
+        const texto = [
+          "1. SOLICITAÇÃO DE MED (PIX) / BLOQUEIO:",
+          `Solicito abertura urgente de Mecanismo Especial de Devolução (MED) e bloqueio cautelar referente a ${tipo} via ${meio}, no valor de ${valor} (${data}). Comprovantes e prints anexados.`,
+          "",
+          "2. ROTEIRO PARA B.O. ONLINE:",
+          `Relato vítima de ${tipo} via ${meio} (${valor} em ${data}). Guardei prints, comprovantes, chave/conta ou dados recebedores e número de contato para investigação.`,
+          "",
+          "3. CHECKLIST RÁPIDO:",
+          "- Trocar senhas bancárias e do e-mail principal",
+          "- Ativar PIN/2FA no WhatsApp e avisar contatos",
+          "- Registrar protocolo do banco"
+        ].join("\n");
+
+        elTextarea.value = texto;
+        elBtnCompartilhar.href = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+      }
+
+      elTipo.addEventListener("change", () => {
+        montarTexto();
+        elStatus.textContent = "Texto atualizado automaticamente.";
+      });
+      elMeio.addEventListener("change", () => {
+        montarTexto();
+        elStatus.textContent = "Texto atualizado automaticamente.";
+      });
+      elValor.addEventListener("input", () => {
+        montarTexto();
+        elStatus.textContent = "Texto atualizado automaticamente.";
+      });
+      elData.addEventListener("input", () => {
+        montarTexto();
+        elStatus.textContent = "Texto atualizado automaticamente.";
+      });
+
+      elBtnCopiar.addEventListener("click", async () => {
+        const conteudo = elTextarea.value;
+        if (!conteudo) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(conteudo);
+          } else {
+            elTextarea.select();
+            document.execCommand("copy");
+          }
+          elStatus.textContent = "Texto copiado.";
+        } catch (_e) {
+          elTextarea.select();
+          elStatus.textContent = "Selecione o texto e use Ctrl+C para copiar.";
+        }
+      });
+
+      montarTexto();
+    })();
+  </script>
+</body>
+</html>
